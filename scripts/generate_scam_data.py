@@ -15,7 +15,6 @@ import argparse
 import random
 from pathlib import Path
 
-
 _ROMAN_TEMPLATES = [
     # Job scams
     "job available {amount} per week ghar bethy kam karein send processing fee {fee}",

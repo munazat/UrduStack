@@ -1,5 +1,4 @@
 import re
-from typing import List, Tuple, Dict
 
 LEET_MAP = str.maketrans("0134578", "oieastb")
 
@@ -59,14 +58,14 @@ def _levenshtein(s: str, t: str) -> int:
 _WORD_TOKEN_RE = re.compile(r"[A-Za-z0-9]+")
 
 
-def _fuzzy_match_words(text: str, word_weights: Dict[str, float]) -> List[Tuple[str, float]]:
+def _fuzzy_match_words(text: str, word_weights: dict[str, float]) -> list[tuple[str, float]]:
     """Find word-boundary tokens within edit distance 1 (≤5 chars) or 2 (>5)
     of a known keyword. Rejects tokens shorter than 0.7× the keyword length
     to avoid false positives on very short words. Also skips tokens that are
     themselves keywords (so related keywords like "kutta"/"kutte" aren't
     double-counted as fuzzy variants of each other).
     """
-    matches: List[Tuple[str, float]] = []
+    matches: list[tuple[str, float]] = []
     seen: set = set()
     for token in _WORD_TOKEN_RE.findall(text):
         t = token.lower()
@@ -88,7 +87,7 @@ def _fuzzy_match_words(text: str, word_weights: Dict[str, float]) -> List[Tuple[
 
 
 # Multi-word phrases: (display_name, weight, words_list)
-_PHRASE_DEFS: List[Tuple[str, float, List[str]]] = [
+_PHRASE_DEFS: list[tuple[str, float, list[str]]] = [
     ("processing fee", 0.34, ["processing", "fee"]),
     ("registration fee", 0.30, ["registration", "fee"]),
     ("advance payment", 0.32, ["advance", "payment"]),
@@ -104,8 +103,8 @@ _PHRASE_DEFS: List[Tuple[str, float, List[str]]] = [
 ]
 
 # Compiled normal (word-boundary) and fuzzy patterns
-_PHRASE_NORMAL: List[Tuple[str, float, re.Pattern]] = []
-_PHRASE_FUZZY: List[Tuple[str, float, re.Pattern]] = []
+_PHRASE_NORMAL: list[tuple[str, float, re.Pattern]] = []
+_PHRASE_FUZZY: list[tuple[str, float, re.Pattern]] = []
 for _name, _weight, _words in _PHRASE_DEFS:
     _normal_re = re.compile(r"\b" + r"\s+".join(re.escape(w) for w in _words) + r"\b")
     _PHRASE_NORMAL.append((_name, _weight, _normal_re))
@@ -115,7 +114,7 @@ for _name, _weight, _words in _PHRASE_DEFS:
 # Expanded from the PURUTT Roman-Urdu-Toxic-Corpus top-frequency toxic tokens
 # and common job-scam vocabulary. Low weights so a single match in clean
 # context stays low-risk; multi-signal text still surfaces.
-_WORD_PATTERNS: Dict[str, float] = {
+_WORD_PATTERNS: dict[str, float] = {
     # Toxic / harassing (Roman Urdu)
     "ganja": 0.25,
     "kutta": 0.25,
@@ -144,7 +143,7 @@ _WORD_PATTERNS: Dict[str, float] = {
 
 # Common misspellings → correct form (flat typo dictionary).
 # Applied before pattern matching so "procesing fee" → "processing fee".
-_TYPO_MAP: Dict[str, str] = {}
+_TYPO_MAP: dict[str, str] = {}
 for _correct, _typos in {
     "processing": ["procesing", "processng", "proccessing", "processeing", "proceesing"],
     "registration": ["regstration", "registartion", "registraton", "registeration"],
@@ -174,7 +173,7 @@ def _correct_typos(text: str) -> str:
 
 
 # Maps pattern names to threat categories for actionable recommendations.
-_PHRASE_CATEGORY: Dict[str, str] = {
+_PHRASE_CATEGORY: dict[str, str] = {
     "processing fee": "job_scam",
     "registration fee": "job_scam",
     "advance payment": "job_scam",
@@ -211,7 +210,7 @@ _PHRASE_CATEGORY: Dict[str, str] = {
     "guaranteed": "job_scam",
 }
 
-_CATEGORY_ADVICE: Dict[str, str] = {
+_CATEGORY_ADVICE: dict[str, str] = {
     "job_scam": (
         "Likely a fake job posting. Legitimate employers never ask for "
         "upfront fees. Do not send money or share CNIC/bank details. "
@@ -229,7 +228,7 @@ _CATEGORY_ADVICE: Dict[str, str] = {
 }
 
 
-def categorize_risk(flagged: List[Dict[str, float]]) -> Dict[str, object]:
+def categorize_risk(flagged: list[dict[str, float]]) -> dict[str, object]:
     """Map flagged phrases to threat categories and return actionable advice.
 
     Returns a dict with:
@@ -237,7 +236,7 @@ def categorize_risk(flagged: List[Dict[str, float]]) -> Dict[str, object]:
       - primary_category: the category with the highest total contribution
       - advice: tailored recommendation string
     """
-    cat_scores: Dict[str, float] = {}
+    cat_scores: dict[str, float] = {}
     for item in flagged:
         cat = _PHRASE_CATEGORY.get(item["phrase"])
         if cat:
@@ -271,7 +270,7 @@ def _risk_level(score: float) -> str:
     return "low"
 
 
-def _explanation(score: float, phrases: List[str]) -> str:
+def _explanation(score: float, phrases: list[str]) -> str:
     if score >= 0.7:
         return f"High risk: detected {len(phrases)} strong indicator(s)."
     if score >= 0.4:
@@ -279,7 +278,7 @@ def _explanation(score: float, phrases: List[str]) -> str:
     return "Low risk: no strong indicators detected."
 
 
-def compute_risk_score(text: str) -> Tuple[float, float, str, List[Dict[str, float]], str]:
+def compute_risk_score(text: str) -> tuple[float, float, str, list[dict[str, float]], str]:
     """Heuristic risk scorer with leetspeak, spacing, typo, fuzzy, and ensemble support.
 
     Five-pass detection:
@@ -299,7 +298,7 @@ def compute_risk_score(text: str) -> Tuple[float, float, str, List[Dict[str, flo
     typo_text = _correct_typos(lower_text)
     char_spaced = _is_char_spaced(original_text)
 
-    flagged: List[Dict[str, float]] = []
+    flagged: list[dict[str, float]] = []
     seen: set = set()
     total_contribution = 0.0
 

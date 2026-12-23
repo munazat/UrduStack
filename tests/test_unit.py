@@ -338,7 +338,7 @@ class TestRiskCategorization:
         assert result["advice"] == ""
 
     def test_all_patterns_have_category(self):
-        from app.utils.risk import _PHRASE_DEFS, _WORD_PATTERNS, _PHRASE_CATEGORY
+        from app.utils.risk import _PHRASE_CATEGORY, _PHRASE_DEFS, _WORD_PATTERNS
 
         for name, _, _ in _PHRASE_DEFS:
             assert name in _PHRASE_CATEGORY, f"Phrase '{name}' missing from _PHRASE_CATEGORY"

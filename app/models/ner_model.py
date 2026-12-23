@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from typing import Dict, List
-
 
 class NERModel:
     """Named Entity Recognition using XLM-RoBERTa trained on WikiAnn.
@@ -41,7 +39,7 @@ class NERModel:
             self._load()
         return self._pipe is not None
 
-    def extract_entities(self, text: str) -> List[Dict[str, str | float]]:
+    def extract_entities(self, text: str) -> list[dict[str, str | float]]:
         """Extract named entities from Urdu / Roman Urdu text.
 
         Returns a list of dicts with keys:
@@ -80,24 +78,6 @@ class NERModel:
                 }
             )
         return entities
-
-    @staticmethod
-    def _build_offset_map(
-        original: str, normalized: str
-    ) -> Dict[int, int]:
-        """Map character offsets from normalized text back to original."""
-        orig_tokens = original.split()
-        norm_tokens = normalized.split()
-
-        mapping: Dict[int, int] = {0: 0}
-        o = 0
-        n = 0
-        for ot, nt in zip(orig_tokens, norm_tokens):
-            mapping[n] = o
-            mapping[n + len(nt)] = o + len(ot)
-            o += len(ot) + 1
-            n += len(nt) + 1
-        return mapping
 
     @staticmethod
     def _map_label(label: str) -> str:

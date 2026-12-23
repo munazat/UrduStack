@@ -11,12 +11,13 @@ Requires: trained model in models/risk_lora/ and models/temperature.txt
 import csv
 import os
 import sys
+from datetime import UTC
 from pathlib import Path
 
 from sklearn.metrics import (
-    precision_recall_fscore_support,
     accuracy_score,
     classification_report,
+    precision_recall_fscore_support,
 )
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -37,7 +38,7 @@ def _provenance() -> dict:
     """Records exactly how this result was produced, so a claim in a doc
     can be traced back to a re-runnable command instead of taken on faith."""
     import subprocess
-    from datetime import datetime, timezone
+    from datetime import datetime
 
     def _git(*args):
         try:
@@ -48,7 +49,7 @@ def _provenance() -> dict:
             return "unknown"
 
     return {
-        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "generated_at_utc": datetime.now(UTC).isoformat(),
         "git_commit": _git("rev-parse", "HEAD"),
         "git_branch": _git("rev-parse", "--abbrev-ref", "HEAD"),
         "git_dirty": _git("status", "--porcelain") != "",
@@ -62,7 +63,7 @@ def load_dataset(mode="full"):
         print(f"ERROR: {path} not found")
         sys.exit(1)
 
-    with open(path, "r", encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
 
     if mode == "adversarial":
