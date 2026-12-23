@@ -43,7 +43,7 @@ def export(out: Path) -> tuple[Path, Path]:
     if m.load().value != "ready":
         raise SystemExit(f"model failed to load: {m.error}")
     merged = m.model.merge_and_unload() if hasattr(m.model, "merge_and_unload") else m.model
-    merged.eval()
+    merged = merged.to("cpu").float().eval()
     tok, temperature = m.tokenizer, m.temperature
     del m
     import gc
