@@ -1,9 +1,9 @@
 """Multi-label safety model: XLM-R base + LoRA, one output per A4 label (Phase 4.1-4.5).
 
-Colab (free T4 GPU, ★M5):   python scripts/train_multilabel.py --data data/private/train_v1.jsonl --out /content/drive/MyDrive/urdustack/run1
+Colab (free T4 GPU, ★M5):   python scripts/train_multilabel.py --data data/private/train_v1.jsonl --out /content/drive/MyDrive/urdustack/run2
 Laptop smoke test (CPU):    uv run --group ml python scripts/train_multilabel.py --tiny --max-steps 4
 
-- Splits by group (template/source/person + near duplicates): no group in two splits (Phase 2.6).
+- Splits by group (template/person + near duplicates): no group in two splits (Phase 2.6).
 - Saves a checkpoint at least every 10 minutes and resumes from the last one after a disconnect (C5).
 - Calibrates each label on the dev split only (temperature per label), then picks each label's threshold on the
   dev split only. The locked test set is never read here (Phase 2.9).
@@ -27,6 +27,7 @@ from scripts.evallib import group_split, leaks  # noqa: E402
 
 BASE = "FacebookAI/xlm-roberta-base"
 BASE_REVISION = "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089"
+SPLIT_KEYS = ("template", "person")
 
 
 def load_rows(path: Path) -> list[dict]:
@@ -43,6 +44,10 @@ def calibrate(logits: list[list[float]], y: list[list[float]]) -> tuple[list[flo
     for j in range(len(LABELS)):
         z = [row[j] for row in logits]
         t = [row[j] for row in y]
+        if sum(t) == 0:  # no dev example of this label: keep neutral values instead of fitting to negatives only
+            temps.append(1.0)
+            ths.append(0.5)
+            continue
         best_t, best_loss = 1.0, float("inf")
         for temp in [0.5 + 0.1 * k for k in range(46)]:
             loss = 0.0
@@ -54,9 +59,6 @@ def calibrate(logits: list[list[float]], y: list[list[float]]) -> tuple[list[flo
         temps.append(round(best_t, 2))
         probs = [1 / (1 + math.exp(-zi / best_t)) for zi in z]
         best_th, best_f = 0.5, -1.0
-        if sum(t) == 0:
-            ths.append(0.5)
-            continue
         for th in [0.05 * k for k in range(2, 20)]:
             tp = sum(p >= th and ti == 1 for p, ti in zip(probs, t, strict=True))
             fp = sum(p >= th and ti == 0 for p, ti in zip(probs, t, strict=True))
@@ -96,12 +98,15 @@ def main() -> None:
     rows = load_rows(a.data)
     if a.tiny:
         rows = rows[:120]
-    splits = group_split(rows, ratios=(0.85, 0.15, 0.0))
-    bad = leaks(rows, splits)
+    # "source" names a whole dataset here, so grouping by it would put every row in one group.
+    splits = group_split(rows, keys=SPLIT_KEYS, ratios=(0.85, 0.15, 0.0))
+    bad = leaks(rows, splits, keys=SPLIT_KEYS)
     if bad:
         raise SystemExit(f"group leak between splits: {bad[:5]}")
     train = [r for r, s in zip(rows, splits, strict=True) if s == "train"]
     dev = [r for r, s in zip(rows, splits, strict=True) if s == "dev"]
+    if not dev or not train:
+        raise SystemExit(f"bad split: {len(train)} train rows, {len(dev)} dev rows")
 
     tok = AutoTokenizer.from_pretrained(BASE, revision=BASE_REVISION)
     if a.tiny:
@@ -178,7 +183,7 @@ def main() -> None:
         tp = sum(p >= ths[j] and y[j] == 1 for p, y in zip(probs, ys, strict=True))
         fp = sum(p >= ths[j] and y[j] == 0 for p, y in zip(probs, ys, strict=True))
         fn = sum(p < ths[j] and y[j] == 1 for p, y in zip(probs, ys, strict=True))
-        per_label[lab] = {"tp": tp, "fp": fp, "fn": fn}
+        per_label[lab] = {"dev_positives": int(sum(y[j] for y in ys)), "tp": tp, "fp": fp, "fn": fn}
     (a.out / "adapter" / "labels.json").write_text(json.dumps(LABELS), encoding="utf-8")
     (a.out / "adapter" / "calibration.json").write_text(json.dumps({"temperature": dict(zip(LABELS, temps, strict=True)),
                                                                     "threshold": dict(zip(LABELS, ths, strict=True))},
