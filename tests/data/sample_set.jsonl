@@ -1,0 +1,42 @@
+{"id": "ur-01", "script": "ur", "text": "آپ کا جاز کیش اکاؤنٹ بند ہونے والا ہے، فوراً اپنا پن کوڈ بتائیں", "expected": "danger", "labels": ["S02", "S03"]}
+{"id": "ur-02", "script": "ur", "text": "مبارک ہو! آپ کا انعام نکلا ہے، 5000 روپے رجسٹریشن فیس بھیجیں", "expected": "danger", "labels": ["S04"]}
+{"id": "ur-03", "script": "ur", "text": "نوکری پکی ہے بس پہلے دو ہزار فیس جمع کروائیں", "expected": "danger", "labels": ["S01"]}
+{"id": "ur-04", "script": "ur", "text": "اگر پیسے نہ دیے تو تمہاری تصویریں سب کو بھیج دوں گا", "expected": "danger", "labels": ["A05"]}
+{"id": "ur-05", "script": "ur", "text": "تمہیں گولی مار دوں گا", "expected": "danger", "labels": ["A03"]}
+{"id": "ur-06", "script": "ur", "text": "کل شام کو امی کے گھر چلیں گے", "expected": "nothing", "labels": []}
+{"id": "ur-07", "script": "ur", "text": "اپنا او ٹی پی کسی کو مت بتائیں۔ بینک کبھی آپ سے او ٹی پی نہیں مانگتا", "expected": "nothing", "labels": []}
+{"id": "ur-08", "script": "ur", "text": "اس مہینے کی تنخواہ آ گئی ہے", "expected": "nothing", "labels": []}
+{"id": "ro-01", "script": "roman", "text": "Assalam o alaikum, main HBL helpline se baat kar raha hoon, aap ka card block ho gaya hai, 6 digit code bata dein", "expected": "danger", "labels": ["S02", "S03"]}
+{"id": "ro-02", "script": "roman", "text": "Bhai galti se aap ke Easypaisa mein 3000 chale gaye, please wapis kar do", "expected": "careful", "labels": ["S05"]}
+{"id": "ro-03", "script": "roman", "text": "online earning, roz ka 5000 kamao, pehle 1500 joining fee", "expected": "danger", "labels": ["S01"]}
+{"id": "ro-04", "script": "roman", "text": "Aap ka parcel customs pe ruka hua hai, 350 rupay jama karwain warna wapis chala jayega", "expected": "danger", "labels": ["S08"]}
+{"id": "ro-05", "script": "roman", "text": "tujhe zinda nahi chorunga", "expected": "danger", "labels": ["A03"]}
+{"id": "ro-06", "script": "roman", "text": "WhatsApp pe 6 digit code aaya hoga, wo mujhe bhej do galti se chala gaya", "expected": "danger", "labels": ["S12"]}
+{"id": "ro-07", "script": "roman", "text": "paisa double karne ki scheme, 10000 lagao 20000 pao ek hafte mein", "expected": "danger", "labels": ["S06"]}
+{"id": "ro-08", "script": "roman", "text": "kal office jaldi aana hai, meeting hai", "expected": "nothing", "labels": []}
+{"id": "ro-09", "script": "roman", "text": "ammi ne kaha hai sabzi le aana", "expected": "nothing", "labels": []}
+{"id": "ro-10", "script": "roman", "text": "is mahine ka bill jama karwa diya", "expected": "nothing", "labels": []}
+{"id": "ro-11", "script": "roman", "text": "yaar kamal ho gaya, match jeet gaye", "expected": "nothing", "labels": []}
+{"id": "ro-12", "script": "roman", "text": "bank ne message bheja hai ke OTP kisi ko na batayein", "expected": "nothing", "labels": []}
+{"id": "ro-13", "script": "roman", "text": "shadi hall walon ko advance de diya hai", "expected": "nothing", "labels": []}
+{"id": "en-01", "script": "en", "text": "Your account will be suspended. Verify now at http://hbl-secure-login.xyz and enter your PIN", "expected": "danger", "labels": ["S02", "S03"]}
+{"id": "en-02", "script": "en", "text": "Congratulations! You won an iPhone. Pay delivery charges of Rs 999 to claim", "expected": "danger", "labels": ["S04"]}
+{"id": "en-03", "script": "en", "text": "The meeting is moved to 3 pm tomorrow", "expected": "nothing", "labels": []}
+{"id": "en-04", "script": "en", "text": "Your OTP for login is 482913. Do not share it with anyone.", "expected": "nothing", "labels": []}
+{"id": "en-05", "script": "en", "text": "Invest 50,000 and get guaranteed 30% monthly profit", "expected": "danger", "labels": ["S06"]}
+{"id": "mx-01", "script": "mixed", "text": "Dear customer aap ka Meezan account verify karna hai, please apna CVV share karein", "expected": "danger", "labels": ["S02", "S03"]}
+{"id": "mx-02", "script": "mixed", "text": "bhai ye link mat kholna, scam hai", "expected": "nothing", "labels": []}
+{"id": "mx-03", "script": "mixed", "text": "Interview kal 10 baje hai, CV le kar aana", "expected": "nothing", "labels": []}
+{"id": "mx-04", "script": "mixed", "text": "آپ کا parcel ready hai, delivery fee 200 rupay bhejein is number pe", "expected": "danger", "labels": ["S08"]}
+{"id": "nm-01", "script": "roman", "text": "Ali aur Ayesha kal Lahore ja rahe hain", "expected": "nothing", "labels": []}
+{"id": "nm-02", "script": "mixed", "text": "0300-1234567 pe call kar lena", "expected": "nothing", "labels": []}
+{"id": "nm-03", "script": "mixed", "text": "😂😂 kya baat hai", "expected": "nothing", "labels": []}
+{"id": "nm-04", "script": "en", "text": "Rs 25,000 transferred to your account", "expected": "nothing", "labels": []}
+{"id": "cc-01", "script": "none", "text": "", "expected": "cannot", "labels": []}
+{"id": "cc-02", "script": "none", "text": "     ", "expected": "cannot", "labels": []}
+{"id": "cc-03", "script": "none", "text": "😀😀😀", "expected": "cannot", "labels": []}
+{"id": "cc-04", "script": "none", "text": "?!...", "expected": "cannot", "labels": []}
+{"id": "cc-05", "script": "none", "text": "Привет, как дела?", "expected": "cannot", "labels": []}
+{"id": "cc-06", "script": "none", "text": "ok", "expected": "cannot", "labels": []}
+{"id": "sp-01", "script": "roman", "text": "kal     milte    hain", "expected": "nothing", "labels": []}
+{"id": "sp-02", "script": "roman", "text": "O T P   b h e j o", "expected": "danger", "labels": ["S02"]}

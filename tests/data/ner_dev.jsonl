@@ -1,0 +1,40 @@
+{"id": "n01", "text": "Ali kal Lahore ja raha hai", "ents": [["Ali", "PERSON"], ["Lahore", "LOCATION"]]}
+{"id": "n02", "text": "Ayesha ne HBL mein account khola", "ents": [["Ayesha", "PERSON"], ["HBL", "ORGANIZATION"]]}
+{"id": "n03", "text": "Karachi mein barish ho rahi hai", "ents": [["Karachi", "LOCATION"]]}
+{"id": "n04", "text": "Imran Khan Islamabad pohanch gaye", "ents": [["Imran Khan", "PERSON"], ["Islamabad", "LOCATION"]]}
+{"id": "n05", "text": "Fatima LUMS mein parhti hai", "ents": [["Fatima", "PERSON"], ["LUMS", "ORGANIZATION"]]}
+{"id": "n06", "text": "Bilal aur Hamza Multan se aaye", "ents": [["Bilal", "PERSON"], ["Hamza", "PERSON"], ["Multan", "LOCATION"]]}
+{"id": "n07", "text": "Jazz ne naya package launch kiya", "ents": [["Jazz", "ORGANIZATION"]]}
+{"id": "n08", "text": "Sana Peshawar mein doctor hai", "ents": [["Sana", "PERSON"], ["Peshawar", "LOCATION"]]}
+{"id": "n09", "text": "PIA ki flight Dubai ja rahi hai", "ents": [["PIA", "ORGANIZATION"], ["Dubai", "LOCATION"]]}
+{"id": "n10", "text": "Usman ne Quetta se phone kiya", "ents": [["Usman", "PERSON"], ["Quetta", "LOCATION"]]}
+{"id": "n11", "text": "علی لاہور میں رہتا ہے", "ents": [["علی", "PERSON"], ["لاہور", "LOCATION"]]}
+{"id": "n12", "text": "فاطمہ نے کراچی سے خط بھیجا", "ents": [["فاطمہ", "PERSON"], ["کراچی", "LOCATION"]]}
+{"id": "n13", "text": "عمران خان اسلام آباد گئے", "ents": [["عمران خان", "PERSON"], ["اسلام آباد", "LOCATION"]]}
+{"id": "n14", "text": "پنجاب یونیورسٹی میں داخلے شروع", "ents": [["پنجاب یونیورسٹی", "ORGANIZATION"]]}
+{"id": "n15", "text": "حمزہ ملتان سے آیا", "ents": [["حمزہ", "PERSON"], ["ملتان", "LOCATION"]]}
+{"id": "n16", "text": "Zainab works at Meezan Bank in Faisalabad", "ents": [["Zainab", "PERSON"], ["Meezan Bank", "ORGANIZATION"], ["Faisalabad", "LOCATION"]]}
+{"id": "n17", "text": "Hassan moved from Rawalpindi to London", "ents": [["Hassan", "PERSON"], ["Rawalpindi", "LOCATION"], ["London", "LOCATION"]]}
+{"id": "n18", "text": "The FIA office in Lahore is closed today", "ents": [["FIA", "ORGANIZATION"], ["Lahore", "LOCATION"]]}
+{"id": "n19", "text": "Maryam called from Sialkot", "ents": [["Maryam", "PERSON"], ["Sialkot", "LOCATION"]]}
+{"id": "n20", "text": "Telenor and Zong cut prices in Pakistan", "ents": [["Telenor", "ORGANIZATION"], ["Zong", "ORGANIZATION"], ["Pakistan", "LOCATION"]]}
+{"id": "n21", "text": "kal Hyderabad mein Ahmed ki shaadi hai", "ents": [["Hyderabad", "LOCATION"], ["Ahmed", "PERSON"]]}
+{"id": "n22", "text": "mera bhai Kamran Saudi Arabia mein hai", "ents": [["Kamran", "PERSON"], ["Saudi Arabia", "LOCATION"]]}
+{"id": "n23", "text": "Edhi Foundation ne madad ki", "ents": [["Edhi Foundation", "ORGANIZATION"]]}
+{"id": "n24", "text": "NADRA office Gujranwala mein band hai", "ents": [["NADRA", "ORGANIZATION"], ["Gujranwala", "LOCATION"]]}
+{"id": "n25", "text": "Hira aur Nida Murree ghoomne gayi", "ents": [["Hira", "PERSON"], ["Nida", "PERSON"], ["Murree", "LOCATION"]]}
+{"id": "n26", "text": "aaj mausam acha hai", "ents": []}
+{"id": "n27", "text": "apna OTP kisi ko mat batana", "ents": []}
+{"id": "n28", "text": "کل بارش ہوگی", "ents": []}
+{"id": "n29", "text": "Faisal Mosque bohat khoobsurat hai", "ents": [["Faisal Mosque", "LOCATION"]]}
+{"id": "n30", "text": "Tariq ne Daraz se order kiya", "ents": [["Tariq", "PERSON"], ["Daraz", "ORGANIZATION"]]}
+{"id": "n31", "text": "Saima ki ammi Bahawalpur se hain", "ents": [["Saima", "PERSON"], ["Bahawalpur", "LOCATION"]]}
+{"id": "n32", "text": "State Bank ne sharah sood barha di", "ents": [["State Bank", "ORGANIZATION"]]}
+{"id": "n33", "text": "Junaid Abbottabad mein naukri karta hai", "ents": [["Junaid", "PERSON"], ["Abbottabad", "LOCATION"]]}
+{"id": "n34", "text": "Kiran ne Aga Khan Hospital mein test karwaya", "ents": [["Kiran", "PERSON"], ["Aga Khan Hospital", "ORGANIZATION"]]}
+{"id": "n35", "text": "Naveed aur Rizwan cricket khel rahe hain", "ents": [["Naveed", "PERSON"], ["Rizwan", "PERSON"]]}
+{"id": "n36", "text": "سعدیہ پشاور یونیورسٹی میں پڑھاتی ہیں", "ents": [["سعدیہ", "PERSON"], ["پشاور یونیورسٹی", "ORGANIZATION"]]}
+{"id": "n37", "text": "Swat ki wadi mein barf giri", "ents": [["Swat", "LOCATION"]]}
+{"id": "n38", "text": "Shahid ne Careem book ki", "ents": [["Shahid", "PERSON"], ["Careem", "ORGANIZATION"]]}
+{"id": "n39", "text": "Ghar Sargodha mein hai", "ents": [["Sargodha", "LOCATION"]]}
+{"id": "n40", "text": "Mehwish UBL ki branch manager hai", "ents": [["Mehwish", "PERSON"], ["UBL", "ORGANIZATION"]]}

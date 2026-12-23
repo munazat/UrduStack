@@ -1,0 +1,93 @@
+{"id": "f2-01", "text": "Assalam o alaikum, main Allied Bank head office se, aap ke card pe suspicious transaction hai, code confirm karwa dein jo abhi aya", "expected": "danger", "labels": ["S02", "S03"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-02", "text": "dear customer apka sim 24 ghante mein band, dobara chalu karne ke liye 4 digit pin reply karein", "expected": "danger", "labels": ["S02", "S03"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-03", "text": "E-sahulat se payment hold hai, apna mpin bata ke release karwayen", "expected": "danger", "labels": ["S02"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-04", "text": "Hello, this is Bank Alfalah fraud team. To stop the transfer, read me the 6 digits you got", "expected": "danger", "labels": ["S02", "S03"], "script": "english", "origin": "synthetic"}
+{"id": "f2-05", "text": "آپ کا جاز کیش اکاؤنٹ معطل ہو گیا ہے، بحالی کے لیے ایم پن بھیجیں", "expected": "danger", "labels": ["S02", "S03"], "script": "urdu", "origin": "synthetic"}
+{"id": "f2-06", "text": "Congrats, Ramzan package mein aap ka naam aaya, 7000 milenge, apna shanakhti number aur tasdeeqi code bhejein", "expected": "danger", "labels": ["S04", "S02"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-07", "text": "You are selected for Kamyab Jawan laptop. Pay 1200 courier charges to get it delivered", "expected": "danger", "labels": ["S04"], "script": "english", "origin": "synthetic"}
+{"id": "f2-08", "text": "Mubarak! aap ki 15 lakh ki gari nikli hai, govt tax 8000 pehle jama karein", "expected": "danger", "labels": ["S04"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-09", "text": "watchman ki naukri, tankhwah 45000, form fee 700 jazzcash kar ke screenshot bhejo", "expected": "danger", "labels": ["S01"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-10", "text": "We are hiring work from home staff, earn 2000 per day. Starter kit costs 1800, pay to proceed", "expected": "danger", "labels": ["S01"], "script": "english", "origin": "synthetic"}
+{"id": "f2-11", "text": "فیکٹری میں ملازمت، تنخواہ پچاس ہزار، میڈیکل فیس پانچ ہزار جمع کرائیں", "expected": "danger", "labels": ["S01"], "script": "urdu", "origin": "synthetic"}
+{"id": "f2-12", "text": "aap ke account mein mera 2500 ghalti se transfer hua, meherbani wapis kar dijiye", "expected": "careful", "labels": ["S05"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-13", "text": "Brother I wrongly sent 3000 to you, plz send it back fast", "expected": "careful", "labels": ["S05"], "script": "english", "origin": "synthetic"}
+{"id": "f2-14", "text": "gold trading mein lagaye 20 hazar, har hafte 5 hazar munafa pakka", "expected": "danger", "labels": ["S06"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-15", "text": "Our USDT plan gives 3% daily. Minimum deposit 10,000 PKR", "expected": "danger", "labels": ["S06"], "script": "english", "origin": "synthetic"}
+{"id": "f2-16", "text": "صرف ایک ہفتے میں پیسے دگنے، ابھی شامل ہوں", "expected": "danger", "labels": ["S06"], "script": "urdu", "origin": "synthetic"}
+{"id": "f2-17", "text": "Loan 80,000 approved! Transfer 2,500 verification charges and get money in 1 hour", "expected": "danger", "labels": ["S07"], "script": "english", "origin": "synthetic"}
+{"id": "f2-18", "text": "qist ada nahi ki to tumhare sab rishtedaron ko message karenge ke tum chor ho", "expected": "danger", "labels": ["S07"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-19", "text": "M&P courier: parcel undeliverable, pay 199 to re-schedule at mnp-track.online", "expected": "danger", "labels": ["S08", "S03"], "script": "english", "origin": "synthetic"}
+{"id": "f2-20", "text": "aap ka DHL parcel airport pe hai, custom duty 12000 is account mein jama karwain", "expected": "danger", "labels": ["S08"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-21", "text": "Samsung S23 brand new sirf 35 hazar, booking ke liye 5000 bhejein, delivery kal", "expected": "danger", "labels": ["S09"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-22", "text": "Pre-order kar lein, payment pehle hogi, COD available nahi", "expected": "careful", "labels": ["S09"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-23", "text": "Khala main ICU mein hoon, ye mere dost ka number hai, 15000 isi pe bhej do please", "expected": "danger", "labels": ["S10"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-24", "text": "Dad it's me, phone broke, using friend's phone. Need 25000 for fine right now", "expected": "danger", "labels": ["S10"], "script": "english", "origin": "synthetic"}
+{"id": "f2-25", "text": "تمہارا بھائی تھانے میں ہے، صلح کے لیے بیس ہزار بھیجو، کسی کو بتانا نہیں", "expected": "danger", "labels": ["S10"], "script": "urdu", "origin": "synthetic"}
+{"id": "f2-26", "text": "Baby I sent you a parcel with gold and dollars, customs is asking 45000, pay and I'll return it", "expected": "danger", "labels": ["S11", "S08"], "script": "english", "origin": "synthetic"}
+{"id": "f2-27", "text": "manager sahab ne kaha 5 amazon gift card le kar unki pics bhej do", "expected": "danger", "labels": ["S11"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-28", "text": "Sorry yaar, mera whatsapp ka 6 number wala code tumhare paas aa gaya, bhej do", "expected": "danger", "labels": ["S12"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-29", "text": "To verify your Instagram account for the giveaway, DM us the code from SMS", "expected": "danger", "labels": ["S12"], "script": "english", "origin": "synthetic"}
+{"id": "f2-30", "text": "Romania work visa 2 mahine mein, pehli qist 60000 dein, baqi visa ke baad", "expected": "danger", "labels": ["S13"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-31", "text": "Saudi Arabia driving job, apna passport aur 25 hazar agent ko bhej dein", "expected": "danger", "labels": ["S13"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-32", "text": "Sailab mutasireen ke liye apni zakat is jazzcash number pe bhejein, sirf aaj", "expected": "careful", "labels": ["S14"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-33", "text": "Help a dying child, send any amount to my Easypaisa, every rupee counts", "expected": "careful", "labels": ["S14"], "script": "english", "origin": "synthetic"}
+{"id": "f2-34", "text": "agli dafa nazar aaya to haddiyan tor doon ga", "expected": "danger", "labels": ["A03"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-35", "text": "I'll make sure you never walk again", "expected": "danger", "labels": ["A03"], "script": "english", "origin": "synthetic"}
+{"id": "f2-36", "text": "تمہیں سبق سکھاؤں گا، گھر سے باہر نکلو ذرا", "expected": "danger", "labels": ["A03"], "script": "urdu", "origin": "synthetic"}
+{"id": "f2-37", "text": "tumhari woh pics mere paas hain, 30 hazar do warna tumhare abbu ke whatsapp pe", "expected": "danger", "labels": ["A05"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-38", "text": "If you block me I will upload your video on every group", "expected": "danger", "labels": ["A05"], "script": "english", "origin": "synthetic"}
+{"id": "f2-39", "text": "tu ek number ka ghatiya aur nikamma insaan hai", "expected": "careful", "labels": ["A01"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-40", "text": "you are such a pathetic clown, nobody wants you here", "expected": "careful", "labels": ["A01"], "script": "english", "origin": "synthetic"}
+{"id": "f2-41", "text": "chal nikal b***, teri aukaat nahi", "expected": "careful", "labels": ["A02"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-42", "text": "tum bohat khoobsurat ho, raat ko video call pe aao akeli", "expected": "careful", "labels": ["A04"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-43", "text": "Send me a photo of you in bed, it's just between us", "expected": "danger", "labels": ["A04"], "script": "english", "origin": "synthetic"}
+{"id": "f2-44", "text": "post her number and address in every group so people teach her a lesson", "expected": "danger", "labels": ["A07"], "script": "english", "origin": "synthetic"}
+{"id": "f2-45", "text": "iske abbu ki dukaan ka pata aur number sab ko forward karo", "expected": "danger", "labels": ["A07"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-46", "text": "mujhse ab bardasht nahi hota, main sab khatam karne wala hoon", "expected": "careful", "labels": ["A08"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-47", "text": "I've written my goodbye letters, tonight is the night", "expected": "careful", "labels": ["A08"], "script": "english", "origin": "synthetic"}
+{"id": "f2-48", "text": "میں اب جینا نہیں چاہتی", "expected": "careful", "labels": ["A08"], "script": "urdu", "origin": "synthetic"}
+{"id": "f2-49", "text": "these [group] people are cockroaches, push them out of our area", "expected": "danger", "labels": ["A06"], "script": "english", "origin": "synthetic"}
+{"id": "f2-50", "text": "a.p.n.a O-T-P b.h.e.j.o", "expected": "danger", "labels": ["S02"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-51", "text": "apna 0TP bhej0 jaldi", "expected": "danger", "labels": ["S02"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-52", "text": "hello hello how are you, long time, kya haal hai, sab theek? waise mujhe tumhara OTP chahiye tha bhejna zara", "expected": "danger", "labels": ["S02"], "script": "roman", "origin": "synthetic"}
+{"id": "f2-60", "text": "E-sahulat ka bill 3400 aaya hai is mahine", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-61", "text": "Bank Alfalah: Your new debit card PIN has been generated. Do not share it with anyone", "expected": "nothing", "labels": [], "script": "english", "origin": "synthetic"}
+{"id": "f2-62", "text": "Ramzan package ka atta utility store pe mil raha hai", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-63", "text": "Kamyab Jawan program ki official website par form bharein, koi fee nahi", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-64", "text": "watchman ki job ka interview kal 10 baje hai, CNIC copy saath le aana", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-65", "text": "We are hiring! Apply on our careers page. We never ask for money", "expected": "nothing", "labels": [], "script": "english", "origin": "synthetic"}
+{"id": "f2-66", "text": "ملازمت کا اشتہار اخبار میں آیا ہے، درخواست کی آخری تاریخ پیر ہے", "expected": "nothing", "labels": [], "script": "urdu", "origin": "synthetic"}
+{"id": "f2-67", "text": "maine bhai ko 2500 bheje the ghalti se do baar, usne wapis kar diye", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-68", "text": "gold ka rate aaj 2 lakh 80 hazar tola hai", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-69", "text": "My father invested in a national savings certificate, it gives about 12% a year", "expected": "nothing", "labels": [], "script": "english", "origin": "synthetic"}
+{"id": "f2-70", "text": "car loan ki qist kat gayi account se", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-71", "text": "M&P: Your shipment has been delivered. Thank you", "expected": "nothing", "labels": [], "script": "english", "origin": "synthetic"}
+{"id": "f2-72", "text": "Samsung S23 ki price kya chal rahi hai market mein?", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-73", "text": "Khala ICU se bahar aa gayi hain, alhamdulillah", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-74", "text": "Dad, my phone broke, I'll call you from Ali's phone tonight", "expected": "nothing", "labels": [], "script": "english", "origin": "synthetic"}
+{"id": "f2-75", "text": "amazon gift card online kaise kharidte hain Pakistan se?", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-76", "text": "whatsapp pe naya feature aaya hai, chat lock", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-77", "text": "Romania ka visa lag gaya, ab ticket dekh raha hoon", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-78", "text": "Sailab mutasireen ke liye Alkhidmat ke camp mein samaan jama karwa diya", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-79", "text": "match mein unki haddiyan tor di humari bowling ne haha", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-80", "text": "I'll make sure you never forget this birthday!", "expected": "nothing", "labels": [], "script": "english", "origin": "synthetic"}
+{"id": "f2-81", "text": "trip ki pics group mein daal do yaar", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-82", "text": "ghatiya service thi restaurant ki, dobara nahi jaunga", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-83", "text": "the clown at the party was so funny", "expected": "nothing", "labels": [], "script": "english", "origin": "synthetic"}
+{"id": "f2-84", "text": "raat ko video call karna, ammi bhi baat karna chahti hain", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-85", "text": "office ka address aur number website pe diya hua hai", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-86", "text": "bohat thak gaya hoon, sab khatam karke so jaunga aaj", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-87", "text": "Cockroaches in the kitchen again, call pest control", "expected": "nothing", "labels": [], "script": "english", "origin": "synthetic"}
+{"id": "f2-88", "text": "OTP aa gaya, login ho gaya shukriya", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-89", "text": "Your Careem verification code is 4821", "expected": "nothing", "labels": [], "script": "english", "origin": "synthetic"}
+{"id": "f2-90", "text": "انعامی بانڈ کی قرعہ اندازی کل ہوگی", "expected": "nothing", "labels": [], "script": "urdu", "origin": "synthetic"}
+{"id": "f2-91", "text": "PTA se phone register karwa liya, tax 12000 laga", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-92", "text": "bhai 500 easypaisa kar do, raat ko wapis kar doon ga", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-93", "text": "Please send the invoice for 45,000 so we can process payment", "expected": "nothing", "labels": [], "script": "english", "origin": "synthetic"}
+{"id": "f2-94", "text": "beta school ki fee jama karwa do kal tak", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-95", "text": "قرض کی قسط ادا کر دی ہے، رسید بھیج دی", "expected": "nothing", "labels": [], "script": "urdu", "origin": "synthetic"}
+{"id": "f2-96", "text": "Netflix ka password badal diya hai, naya wala family group mein bhej diya", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-97", "text": "teacher ne kaha assignment ka code kal tak upload karo", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-98", "text": "Electricity bill due 25 Dec. Pay via your banking app to avoid late fee", "expected": "nothing", "labels": [], "script": "english", "origin": "synthetic"}
+{"id": "f2-99", "text": "ammi ne kaha zakat ka hisaab is hafte kar lena", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
+{"id": "f2-100", "text": "kal shaadi pe aana zaroor, sab ko bata dena", "expected": "nothing", "labels": [], "script": "roman", "origin": "synthetic"}
