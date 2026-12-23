@@ -146,8 +146,8 @@ def _build_verdict(naive: dict, full: dict) -> str:
     agree = naive_label == full_label
 
     lines = ["## Verdict", ""]
-    lines.append(f"| | Naive Baseline | UrduStack |")
-    lines.append(f"|---|---|---|")
+    lines.append("| | Naive Baseline | UrduStack |")
+    lines.append("|---|---|---|")
     lines.append(f"| **Prediction** | {naive_label} | {full_label} |")
     lines.append(f"| **Score** | {naive['score']:.2f} | {full['risk_score']:.2f} |")
     lines.append("")

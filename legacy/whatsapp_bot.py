@@ -123,5 +123,5 @@ def health():
 if __name__ == "__main__":
     port = int(os.getenv("PORT", 5000))
     print(f"WhatsApp bot running on port {port}")
-    print(f"Set Twilio webhook URL to: https://<your-server>/whatsapp/webhook")
+    print("Set Twilio webhook URL to: https://<your-server>/whatsapp/webhook")
     app.run(host="0.0.0.0", port=port)
