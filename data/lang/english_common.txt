@@ -1,0 +1,61 @@
+# Common English words for per-word language ID (Phase 3.4). Written for this project. One or more words per line.
+# Words that are also everyday Roman Urdu (main, is, to, par, do, log, us, me, hum, so, bus...) are in ambiguous.txt.
+the of and a in that have i it for not on with he as you at this but his by from they we say her she or an will my one
+all would there their what so up out if about who get which go me when make can like time no just him know take people
+into year your good some could them see other than then now look only come its over think also back after use two how
+our work first well way even new want because any these give day most us are was were been being has had did does doing
+am be is said says made making went gone got getting going comes came took taken seen saw knew known thought gave given
+find found tell told ask asked asking feel felt leave left call called calling try tried keep kept let put mean meant
+become became show showed hear heard play run move live believe hold bring happen write wrote provide sit stand lose
+pay paid meet include continue set learn change lead understand watch follow stop create speak read allow add spend
+grow open walk win offer remember love consider appear buy wait serve die send sent expect build stay fall cut reach
+kill remain suggest raise pass sell require report decide pull return explain hope develop carry break receive received
+agree support hit produce eat cover catch draw choose cause point listen realize place close
+thing things man men woman women child children world life hand part eye place week case number group problem fact
+money business service services home house school family student students country city question night area company
+system program government water room mother father friend friends month months lot right study book job word words
+issue side kind head far black long little great small large big old young high different important public bad same
+able last late hard major better best sure free full special easy clear recent certain personal open red difficult
+available likely short single medical current wrong private past foreign fine common poor natural significant similar
+hot dead central happy serious ready simple left physical general environmental financial blue democratic dark various
+entire close legal religious cold final main green nice huge popular traditional cultural
+today tomorrow yesterday always never often sometimes usually again already still soon here where why very really too
+much many more less most least every each both either neither another such own same few several enough quite rather
+please thanks thank sorry hello hi hey dear sir madam ok okay yes yeah no not dont don't cant can't wont won't
+i'm you're it's that's there's what's let's i'll i've you've we're they're isn't aren't wasn't weren't didn't doesn't
+before after during while until since under above below between through across around against without within along
+morning evening afternoon minute minutes hour hours second seconds moment date dates calendar event events meeting
+phone mobile call message messages text email mail address account accounts bank card cards password code codes otp pin
+link links website site app apps online offline internet wifi data download upload update install login logout signup
+order orders delivery delivered deliver parcel package shipment shipped courier tracking track
+price prices cost costs discount offer offers sale deal deals free charge charges fee fees payment payments refund
+transfer transaction balance amount total invoice receipt bill bills tax salary job jobs office manager team boss
+interview apply application applications hire hiring hired career careers work working remote training course
+university college class classes teacher exam exams result results assignment homework project lecture semester
+doctor hospital clinic patient medicine health emergency police station court case lawyer
+car bus train flight ticket tickets travel trip hotel visa passport airport road traffic
+food lunch dinner breakfast tea coffee water rice bread chicken shop store market mall
+mother father brother sister son daughter wife husband uncle aunt cousin baby kids
+birthday wedding party gift gifts congratulations welcome friend weekend holiday eid
+good great nice cool fine awesome amazing beautiful bad sad sorry happy excited tired busy free
+security secure verify verification verified confirm confirmed activate active blocked block suspended suspend
+customer customers support helpline team official officer department agent staff member members
+win winner won prize lucky draw lottery reward rewards bonus cash points
+invest investment profit returns return trading crypto bitcoin daily weekly monthly guaranteed
+picture pictures photo photos video videos chat chats screenshot group groups share shared post posted
+going doing coming working looking waiting thinking trying getting making taking saying telling asking paying sending
+will would shall should can could may might must need needs needed want wants wanted
+something nothing anything everything someone anyone everyone nobody somebody everybody
+how what when where who whom whose which why whether
+one two three four five six seven eight nine ten hundred thousand million first second third
+january february march april may june july august september october november december
+monday tuesday wednesday thursday friday saturday sunday
+hope miss love like hate know think believe understand remember forget
+night day today week year years people person man boy girl guy guys
+cheque deposit withdraw loan installment insurance policy claim
+weather rain hot cold summer winter
+please kindly urgent urgently immediately asap now later soon today
+right left up down in out on off over under again then once
+movie song music game match cricket football team player
+television news newspaper report reports research study survey
+the a an and or but if so because although though however therefore

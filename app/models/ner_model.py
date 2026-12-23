@@ -10,6 +10,8 @@ class NERModel:
     input works. Falls back to empty results if the model cannot be loaded.
     """
 
+    REVISION = "642b9a14e71df124c43c67e47703a91341576dfb"  # pinned (X2)
+
     def __init__(self, model_name: str = "Davlan/xlm-roberta-base-wikiann-ner"):
         self.model_name = model_name
         self._pipe = None
@@ -24,6 +26,7 @@ class NERModel:
             self._pipe = pipeline(
                 "ner",
                 model=self.model_name,
+                revision=self.REVISION,
                 aggregation_strategy="simple",
                 device=-1,
             )
@@ -53,28 +56,27 @@ class NERModel:
         if not self.is_loaded:
             return []
 
-        from app.utils.normalization import normalize_text
+        from app.engine.language import normalize, out_to_original
 
-        normalized = normalize_text(text)
+        res = normalize(text)
         try:
-            results = self._pipe(normalized)
+            results = self._pipe(res.output)
         except Exception as exc:
             print(f"NER inference failed: {exc}")
             return []
 
-        orig_offsets = self._build_offset_map(text, normalized)
-
         entities = []
         for r in results:
+            start, end = out_to_original(res, int(r["start"]), int(r["end"]))
+            if end <= start:
+                continue
             entities.append(
                 {
                     "entity_group": self._map_label(r["entity_group"]),
-                    "word": r["word"].strip(),
-                    "score": round(float(r["score"]), 3),
-                    "start": orig_offsets.get(r["start"], 0),
-                    "end": orig_offsets.get(
-                        r["end"], len(text)
-                    ),
+                    "word": text[start:end],  # always the user's own words (positions exact, B4)
+                    "score": round(float(r["score"]), 3),  # model score, not calibrated: suggestion only
+                    "start": start,
+                    "end": end,
                 }
             )
         return entities
