@@ -1,0 +1,420 @@
+{
+ "version": "2026.12.23-1",
+ "review_status": "draft: needs native review (★M4)",
+ "results": {
+  "danger": {
+   "en": "Danger signs found",
+   "roman": "Khatray ki nishaniyan milin",
+   "ur": "خطرے کی نشانیاں ملیں"
+  },
+  "careful": {
+   "en": "Be careful",
+   "roman": "Ehtiyat karein",
+   "ur": "احتیاط کریں"
+  },
+  "nothing": {
+   "en": "No known danger signs found",
+   "roman": "Koi maloom khatray ki nishani nahi mili",
+   "ur": "خطرے کی کوئی معلوم نشانی نہیں ملی"
+  },
+  "cannot": {
+   "en": "We could not check this",
+   "roman": "Hum isay check nahi kar sakay",
+   "ur": "ہم اسے جانچ نہیں سکے"
+  }
+ },
+ "nothing_note": {
+  "en": "This does not prove the message is safe.",
+  "roman": "Is ka matlab yeh nahi ke message mehfooz hai.",
+  "ur": "اس کا مطلب یہ نہیں کہ پیغام محفوظ ہے۔"
+ },
+ "self_checks": [
+  {
+   "en": "Did someone you do not know ask for money, a code or your CNIC?",
+   "roman": "Kya kisi anjaan ne paise, code ya CNIC manga?",
+   "ur": "کیا کسی انجان نے پیسے، کوڈ یا شناختی کارڈ مانگا؟"
+  },
+  {
+   "en": "Is there a hurry or a threat (\"today only\", \"account will close\")?",
+   "roman": "Kya jaldi ya dhamki hai (\"sirf aaj\", \"account band ho jayega\")?",
+   "ur": "کیا جلدی یا دھمکی ہے (\"صرف آج\"، \"اکاؤنٹ بند ہو جائے گا\")؟"
+  },
+  {
+   "en": "Call the official number yourself. Do not use the number in the message.",
+   "roman": "Official number par khud call karein. Message wala number istemal na karein.",
+   "ur": "سرکاری نمبر پر خود کال کریں۔ پیغام والا نمبر استعمال نہ کریں۔"
+  }
+ ],
+ "cannot_reasons": {
+  "empty": {
+   "en": "There is no text to check.",
+   "roman": "Check karne ke liye koi text nahi.",
+   "ur": "جانچنے کے لیے کوئی تحریر نہیں۔"
+  },
+  "too_short": {
+   "en": "The text is too short to check. Paste the whole message.",
+   "roman": "Text bohat chhota hai. Poora message paste karein.",
+   "ur": "تحریر بہت چھوٹی ہے۔ پورا پیغام لگائیں۔"
+  },
+  "unsupported_language": {
+   "en": "We can check Urdu, Roman Urdu and English only.",
+   "roman": "Hum sirf Urdu, Roman Urdu aur English check kar sakte hain.",
+   "ur": "ہم صرف اردو، رومن اردو اور انگریزی جانچ سکتے ہیں۔"
+  },
+  "too_long": {
+   "en": "The text is too long. Send up to 5,000 characters.",
+   "roman": "Text bohat lamba hai. 5,000 huroof tak bhejein.",
+   "ur": "تحریر بہت لمبی ہے۔ 5,000 حروف تک بھیجیں۔"
+  },
+  "model_unavailable": {
+   "en": "Our checker is not fully working right now. Please try again later.",
+   "roman": "Hamara checker abhi poori tarah kaam nahi kar raha. Baad mein koshish karein.",
+   "ur": "ہمارا جانچنے والا نظام ابھی پوری طرح کام نہیں کر رہا۔ بعد میں کوشش کریں۔"
+  },
+  "error": {
+   "en": "Something went wrong on our side. This is not a result.",
+   "roman": "Hamari taraf se masla hua. Yeh koi natija nahi hai.",
+   "ur": "ہماری طرف سے مسئلہ ہوا۔ یہ کوئی نتیجہ نہیں ہے۔"
+  }
+ },
+ "signals": {
+  "ask_secret_code": {
+   "en": "It asks for a secret code, PIN or password.",
+   "roman": "Yeh khufia code, PIN ya password maang raha hai.",
+   "ur": "یہ خفیہ کوڈ، پن یا پاس ورڈ مانگ رہا ہے۔"
+  },
+  "ask_secret_code_to_me": {
+   "en": "It asks you to send a secret code to the sender.",
+   "roman": "Yeh kehta hai ke code bhejne wale ko de dein.",
+   "ur": "یہ کہتا ہے کہ کوڈ بھیجنے والے کو دے دیں۔"
+  },
+  "secret_with_account_threat": {
+   "en": "It says your account will be blocked and mentions a code or PIN.",
+   "roman": "Yeh account band hone ki baat karta hai aur code ya PIN ka zikr hai.",
+   "ur": "یہ اکاؤنٹ بند ہونے کی بات کرتا ہے اور کوڈ یا پن کا ذکر ہے۔"
+  },
+  "claims_institution_account_problem": {
+   "en": "It claims to be a bank, wallet or office and says your account has a problem.",
+   "roman": "Yeh bank, wallet ya idare ka naam le kar account mein masla batata hai.",
+   "ur": "یہ بینک، والٹ یا ادارے کا نام لے کر اکاؤنٹ میں مسئلہ بتاتا ہے۔"
+  },
+  "link_imitates_institution": {
+   "en": "The link uses a known name but is not the official website, or it hides the real address.",
+   "roman": "Link mein mashhoor naam hai magar yeh official website nahi, ya asal pata chhupa hua hai.",
+   "ur": "لنک میں مشہور نام ہے مگر یہ سرکاری ویب سائٹ نہیں، یا اصل پتہ چھپا ہوا ہے۔"
+  },
+  "prize_asks_money_or_id": {
+   "en": "It promises a prize or aid and asks for money or your CNIC.",
+   "roman": "Yeh inaam ya imdad ka wada karta hai aur paise ya CNIC maangta hai.",
+   "ur": "یہ انعام یا امداد کا وعدہ کرتا ہے اور پیسے یا شناختی کارڈ مانگتا ہے۔"
+  },
+  "prize_claim": {
+   "en": "It talks about a prize or a win.",
+   "roman": "Is mein inaam ya jeet ki baat hai.",
+   "ur": "اس میں انعام یا جیت کی بات ہے۔"
+  },
+  "job_asks_fee": {
+   "en": "It offers a job and asks for money first.",
+   "roman": "Yeh naukri deta hai aur pehle paise maangta hai.",
+   "ur": "یہ نوکری دیتا ہے اور پہلے پیسے مانگتا ہے۔"
+  },
+  "job_fee_guarantee": {
+   "en": "It asks for a fee and promises a sure result.",
+   "roman": "Yeh fee maangta hai aur pakka wada karta hai.",
+   "ur": "یہ فیس مانگتا ہے اور پکا وعدہ کرتا ہے۔"
+  },
+  "scam_fee_named": {
+   "en": "It mentions a fee often used in scams (processing, joining, security fee).",
+   "roman": "Is mein aisi fee ka zikr hai jo aksar fraud mein hoti hai (processing, joining, security fee).",
+   "ur": "اس میں ایسی فیس کا ذکر ہے جو اکثر فراڈ میں ہوتی ہے۔"
+  },
+  "wrong_transfer_return": {
+   "en": "It says money was sent to you by mistake and asks you to send it back.",
+   "roman": "Yeh kehta hai ghalti se paise aap ko gaye, wapis bhejein.",
+   "ur": "یہ کہتا ہے غلطی سے پیسے آپ کو گئے، واپس بھیجیں۔"
+  },
+  "investment_big_return": {
+   "en": "It promises very high or doubled profit.",
+   "roman": "Yeh bohat zyada ya double munafe ka wada karta hai.",
+   "ur": "یہ بہت زیادہ یا دگنے منافع کا وعدہ کرتا ہے۔"
+  },
+  "parcel_asks_fee": {
+   "en": "It says a parcel is held and asks you to pay.",
+   "roman": "Yeh kehta hai parcel ruka hai aur paise maangta hai.",
+   "ur": "یہ کہتا ہے پارسل رکا ہے اور پیسے مانگتا ہے۔"
+  },
+  "chat_app_code_request": {
+   "en": "It asks for a code from WhatsApp or another app. This can take over your account.",
+   "roman": "Yeh WhatsApp ya kisi app ka code maangta hai. Is se aap ka account chheena ja sakta hai.",
+   "ur": "یہ واٹس ایپ یا کسی ایپ کا کوڈ مانگتا ہے۔ اس سے آپ کا اکاؤنٹ چھینا جا سکتا ہے۔"
+  },
+  "threat_of_violence": {
+   "en": "It contains a threat to hurt or kill.",
+   "roman": "Is mein nuqsan pohanchane ya jaan se maarne ki dhamki hai.",
+   "ur": "اس میں نقصان پہنچانے یا جان سے مارنے کی دھمکی ہے۔"
+  },
+  "blackmail_private_media": {
+   "en": "It threatens to share private photos, videos or chats.",
+   "roman": "Yeh zaati tasveerein, video ya chat phelane ki dhamki deta hai.",
+   "ur": "یہ ذاتی تصویریں، ویڈیو یا چیٹ پھیلانے کی دھمکی دیتا ہے۔"
+  },
+  "heavy_profanity": {
+   "en": "It contains heavy abusive language.",
+   "roman": "Is mein sakht gaaliyan hain.",
+   "ur": "اس میں سخت گالیاں ہیں۔"
+  },
+  "insult": {
+   "en": "It contains insults.",
+   "roman": "Is mein tauheen aamez alfaaz hain.",
+   "ur": "اس میں توہین آمیز الفاظ ہیں۔"
+  },
+  "single_insult_word": {
+   "en": "It has a word that is sometimes an insult.",
+   "roman": "Is mein aisa lafz hai jo kabhi gaali hota hai.",
+   "ur": "اس میں ایسا لفظ ہے جو کبھی گالی ہوتا ہے۔"
+  },
+  "asks_money": {
+   "en": "It asks you to send money.",
+   "roman": "Yeh paise bhejne ko kehta hai.",
+   "ur": "یہ پیسے بھیجنے کو کہتا ہے۔"
+  },
+  "has_link": {
+   "en": "It has a link. Do not open links you did not expect.",
+   "roman": "Is mein link hai. Anjaan link na kholein.",
+   "ur": "اس میں لنک ہے۔ انجان لنک نہ کھولیں۔"
+  },
+  "family_emergency_money": {
+   "en": "It talks about an emergency (hospital, accident, arrest) and asks for money.",
+   "roman": "Yeh emergency (hospital, hadsa, giraftari) ki baat kar ke paise maang raha hai.",
+   "ur": "یہ ہنگامی حالت (ہسپتال، حادثہ، گرفتاری) کا کہہ کر پیسے مانگ رہا ہے۔"
+  },
+  "new_number_asks_money": {
+   "en": "It says this is a new number and asks for money.",
+   "roman": "Yeh naya number bata kar paise maang raha hai.",
+   "ur": "یہ نیا نمبر بتا کر پیسے مانگ رہا ہے۔"
+  },
+  "secret_money_request": {
+   "en": "It asks for money and asks you to keep it secret.",
+   "roman": "Yeh paise maang raha hai aur kehta hai kisi ko na batayein.",
+   "ur": "یہ پیسے مانگ رہا ہے اور کہتا ہے کسی کو نہ بتائیں۔"
+  },
+  "charity_to_personal_account": {
+   "en": "It asks for a donation to a personal account or in a hurry.",
+   "roman": "Yeh chanda kisi zaati account mein ya jaldi mein maang raha hai.",
+   "ur": "یہ عطیہ کسی ذاتی اکاؤنٹ میں یا جلدی میں مانگ رہا ہے۔"
+  },
+  "charity_with_prize_or_id": {
+   "en": "It mixes a donation with a prize or asks for your ID.",
+   "roman": "Yeh chanday ke saath inaam ya aap ka shanakhti card maang raha hai.",
+   "ur": "یہ عطیے کے ساتھ انعام یا شناختی کارڈ مانگ رہا ہے۔"
+  },
+  "advance_payment_first": {
+   "en": "It asks for full or advance payment before you get anything.",
+   "roman": "Yeh cheez milne se pehle advance ya poori raqam maang raha hai.",
+   "ur": "یہ چیز ملنے سے پہلے ایڈوانس یا پوری رقم مانگ رہا ہے۔"
+  },
+  "too_good_price_pay_now": {
+   "en": "The price or offer sounds too good and it asks you to pay now.",
+   "roman": "Qeemat ya offer bohat achhi lagti hai aur abhi payment maang raha hai.",
+   "ur": "قیمت یا آفر بہت اچھی لگتی ہے اور ابھی ادائیگی مانگ رہا ہے۔"
+  },
+  "gift_card_codes": {
+   "en": "It asks you to buy gift cards or send their codes.",
+   "roman": "Yeh gift card khareedne ya un ke code bhejne ko keh raha hai.",
+   "ur": "یہ گفٹ کارڈ خریدنے یا ان کے کوڈ بھیجنے کو کہہ رہا ہے۔"
+  },
+  "romance_money_request": {
+   "en": "It uses words of love and asks for money.",
+   "roman": "Yeh pyaar ki baatein kar ke paise maang raha hai.",
+   "ur": "یہ محبت کی باتیں کر کے پیسے مانگ رہا ہے۔"
+  },
+  "visa_asks_fee": {
+   "en": "It offers a visa or work abroad and asks for money first.",
+   "roman": "Yeh visa ya bahar naukri ka keh kar pehle paise maang raha hai.",
+   "ur": "یہ ویزا یا باہر نوکری کا کہہ کر پہلے پیسے مانگ رہا ہے۔"
+  },
+  "loan_asks_fee": {
+   "en": "It offers a loan but asks for a fee first.",
+   "roman": "Yeh loan ka keh kar pehle fee maang raha hai.",
+   "ur": "یہ قرض کا کہہ کر پہلے فیس مانگ رہا ہے۔"
+  },
+  "loan_shaming_threat": {
+   "en": "It threatens to tell your contacts or family, or share your pictures.",
+   "roman": "Yeh aap ke contacts ya ghar walon ko batane ya tasveerein bhejne ki dhamki de raha hai.",
+   "ur": "یہ آپ کے رابطوں یا گھر والوں کو بتانے یا تصویریں بھیجنے کی دھمکی دے رہا ہے۔"
+  },
+  "insult_at_reader": {
+   "en": "It insults the reader directly.",
+   "roman": "Is mein parhne wale ko seedha bura bhala kaha gaya hai.",
+   "ur": "اس میں پڑھنے والے کو سیدھا برا بھلا کہا گیا ہے۔"
+  },
+  "masked_profanity": {
+   "en": "It contains swear words with hidden letters.",
+   "roman": "Is mein chhupe huay harfon wali gaaliyan hain.",
+   "ur": "اس میں چھپے ہوئے حروف والی گالیاں ہیں۔"
+  },
+  "sexual_request": {
+   "en": "It asks for private photos or meetings in a way that may be harassment.",
+   "roman": "Yeh private tasveerein ya akele milne ka keh raha hai, jo harassment ho sakti hai.",
+   "ur": "یہ نجی تصویریں یا اکیلے ملنے کا کہہ رہا ہے، جو ہراسانی ہو سکتی ہے۔"
+  },
+  "secret_meeting": {
+   "en": "It asks for something private and asks you to keep it secret.",
+   "roman": "Yeh koi private cheez maang raha hai aur kehta hai kisi ko na batayein.",
+   "ur": "یہ کوئی نجی چیز مانگ رہا ہے اور کہتا ہے کسی کو نہ بتائیں۔"
+  },
+  "hate_dehumanizing": {
+   "en": "It calls a whole group of people bad names.",
+   "roman": "Is mein logon ke poore group ko bura kaha gaya hai.",
+   "ur": "اس میں لوگوں کے پورے گروہ کو برا کہا گیا ہے۔"
+  },
+  "hate_violence_against_group": {
+   "en": "It calls for harm against a whole group of people.",
+   "roman": "Is mein logon ke poore group ko nuqsan pohanchane ki baat hai.",
+   "ur": "اس میں لوگوں کے پورے گروہ کو نقصان پہنچانے کی بات ہے۔"
+  },
+  "spread_private_info": {
+   "en": "It asks others to spread someone's private details.",
+   "roman": "Yeh kisi ki zaati maloomat phailane ko keh raha hai.",
+   "ur": "یہ کسی کی ذاتی معلومات پھیلانے کو کہہ رہا ہے۔"
+  },
+  "self_harm": {
+   "en": "It talks about wanting to hurt oneself.",
+   "roman": "Is mein khud ko nuqsan pohanchane ki baat hai.",
+   "ur": "اس میں خود کو نقصان پہنچانے کی بات ہے۔"
+  },
+  "charity_urgent_send": {
+   "en": "It asks for a donation in a hurry.",
+   "roman": "Yeh jaldi mein chanda maang raha hai.",
+   "ur": "یہ جلدی میں عطیہ مانگ رہا ہے۔"
+  },
+  "pay_before_delivery": {
+   "en": "It asks you to pay in full before delivery.",
+   "roman": "Yeh delivery se pehle poori payment maang raha hai.",
+   "ur": "یہ ڈیلیوری سے پہلے پوری ادائیگی مانگ رہا ہے۔"
+  },
+  "job_asks_money": {
+   "en": "It is about a job and asks you to send money.",
+   "roman": "Yeh naukri ki baat kar ke paise bhejne ko keh raha hai.",
+   "ur": "یہ نوکری کی بات کر کے پیسے بھیجنے کو کہہ رہا ہے۔"
+  }
+ },
+ "what_to_do": {
+  "scam": [
+   {
+    "en": "Do not send money, codes, PINs or your CNIC.",
+    "roman": "Paise, code, PIN ya CNIC na bhejein.",
+    "ur": "پیسے، کوڈ، پن یا شناختی کارڈ نہ بھیجیں۔"
+   },
+   {
+    "en": "Call your bank or the company on the number printed on your card or their official website.",
+    "roman": "Apne bank ya company ko card par likhe ya official website wale number par call karein.",
+    "ur": "اپنے بینک یا کمپنی کو کارڈ پر لکھے یا سرکاری ویب سائٹ والے نمبر پر کال کریں۔"
+   },
+   {
+    "en": "Block the sender. Keep a screenshot.",
+    "roman": "Bhejne wale ko block karein. Screenshot sambhal kar rakhein.",
+    "ur": "بھیجنے والے کو بلاک کریں۔ اسکرین شاٹ سنبھال کر رکھیں۔"
+   }
+  ],
+  "threat": [
+   {
+    "en": "If you are in danger now, call 15.",
+    "roman": "Agar abhi khatra hai to 15 par call karein.",
+    "ur": "اگر ابھی خطرہ ہے تو 15 پر کال کریں۔"
+   },
+   {
+    "en": "Do not reply and do not pay. Keep screenshots with date and time.",
+    "roman": "Jawab na dein aur paise na dein. Tareekh aur waqt ke sath screenshot rakhein.",
+    "ur": "جواب نہ دیں اور پیسے نہ دیں۔ تاریخ اور وقت کے ساتھ اسکرین شاٹ رکھیں۔"
+   },
+   {
+    "en": "Report it to NCCIA on 1799, and tell someone you trust.",
+    "roman": "NCCIA ko 1799 par report karein, aur kisi bharosay wale ko batayein.",
+    "ur": "این سی سی آئی اے کو 1799 پر رپورٹ کریں، اور کسی بھروسے والے کو بتائیں۔"
+   }
+  ],
+  "abuse": [
+   {
+    "en": "You do not have to reply. Block or mute the sender.",
+    "roman": "Jawab dena zaroori nahi. Bhejne wale ko block ya mute karein.",
+    "ur": "جواب دینا ضروری نہیں۔ بھیجنے والے کو بلاک یا میوٹ کریں۔"
+   },
+   {
+    "en": "Report it on the app where you got it.",
+    "roman": "Jis app par mila wahan report karein.",
+    "ur": "جس ایپ پر ملا وہاں رپورٹ کریں۔"
+   }
+  ],
+  "careful": [
+   {
+    "en": "Stop and check before you reply, pay or click.",
+    "roman": "Jawab, payment ya click se pehle ruk kar check karein.",
+    "ur": "جواب، ادائیگی یا کلک سے پہلے رک کر جانچ کریں۔"
+   },
+   {
+    "en": "Ask the company or person yourself, using a number you already know.",
+    "roman": "Company ya shakhs se khud poochein, us number se jo aap pehle se jaante hain.",
+    "ur": "کمپنی یا شخص سے خود پوچھیں، اس نمبر سے جو آپ پہلے سے جانتے ہیں۔"
+   }
+  ],
+  "nothing": [
+   {
+    "en": "If anything feels wrong, use the three checks below.",
+    "roman": "Agar kuch ajeeb lage to neeche diye teen checks istemal karein.",
+    "ur": "اگر کچھ عجیب لگے تو نیچے دیے تین طریقے استعمال کریں۔"
+   }
+  ],
+  "cannot": [
+   {
+    "en": "Try again, or ask someone you trust to look at the message.",
+    "roman": "Dobara koshish karein, ya kisi bharosay wale ko message dikhayein.",
+    "ur": "دوبارہ کوشش کریں، یا کسی بھروسے والے کو پیغام دکھائیں۔"
+   }
+  ],
+  "self_harm": [
+   {
+    "en": "If you are thinking about hurting yourself, please talk to someone you trust today. You are not alone.",
+    "roman": "Agar aap khud ko nuqsan pohanchane ka soch rahe hain to aaj hi kisi bharosay wale se baat karein. Aap akele nahi hain.",
+    "ur": "اگر آپ خود کو نقصان پہنچانے کا سوچ رہے ہیں تو آج ہی کسی بھروسے والے سے بات کریں۔ آپ اکیلے نہیں ہیں۔"
+   },
+   {
+    "en": "If you or someone is in danger right now, call 1122 or 15.",
+    "roman": "Agar aap ya koi abhi khatre mein hai to 1122 ya 15 par call karein.",
+    "ur": "اگر آپ یا کوئی ابھی خطرے میں ہے تو 1122 یا 15 پر کال کریں۔"
+   },
+   {
+    "en": "If this is a friend's message, stay with them and help them reach someone they trust.",
+    "roman": "Agar yeh kisi dost ka message hai to us ke saath rahein aur kisi bharosay wale tak pohanchne mein madad karein.",
+    "ur": "اگر یہ کسی دوست کا پیغام ہے تو اس کے ساتھ رہیں اور کسی بھروسے والے تک پہنچنے میں مدد کریں۔"
+   }
+  ]
+ },
+ "already_paid": [
+  {
+   "en": "Call your bank or wallet now on its official number and ask them to block the transaction and your card or account.",
+   "roman": "Abhi apne bank ya wallet ke official number par call karein aur transaction aur card ya account block karwayein.",
+   "ur": "ابھی اپنے بینک یا والٹ کے سرکاری نمبر پر کال کریں اور لین دین اور کارڈ یا اکاؤنٹ بلاک کروائیں۔"
+  },
+  {
+   "en": "If you shared a WhatsApp code, open WhatsApp and turn on two-step verification.",
+   "roman": "Agar WhatsApp code diya hai to WhatsApp mein two-step verification on karein.",
+   "ur": "اگر واٹس ایپ کوڈ دیا ہے تو واٹس ایپ میں ٹو اسٹیپ ویریفکیشن آن کریں۔"
+  },
+  {
+   "en": "Keep screenshots, transaction IDs and the sender's number.",
+   "roman": "Screenshot, transaction ID aur bhejne wale ka number sambhal kar rakhein.",
+   "ur": "اسکرین شاٹ، ٹرانزیکشن آئی ڈی اور بھیجنے والے کا نمبر سنبھال کر رکھیں۔"
+  },
+  {
+   "en": "Report to NCCIA on 1799. You are not in trouble.",
+   "roman": "NCCIA ko 1799 par report karein. Aap kisi mushkil mein nahi hain.",
+   "ur": "این سی سی آئی اے کو 1799 پر رپورٹ کریں۔ آپ کسی مشکل میں نہیں ہیں۔"
+  }
+ ],
+ "self_harm": {
+  "en": "If you are thinking about hurting yourself, please talk to someone you trust today. You are not alone.",
+  "roman": "Agar aap khud ko nuqsan pohanchane ka soch rahe hain to aaj hi kisi bharosay wale se baat karein. Aap akele nahi hain.",
+  "ur": "اگر آپ خود کو نقصان پہنچانے کا سوچ رہے ہیں تو آج ہی کسی بھروسے والے سے بات کریں۔ آپ اکیلے نہیں ہیں۔"
+ }
+}

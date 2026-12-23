@@ -1,0 +1,1837 @@
+{
+ "version": "2026.12.23-7",
+ "note": "Signals describe what a message asks for. Edit only with tests (tests/test_f1_cases.py, tests/test_signals.py).",
+ "concepts": {
+  "SECRET": [
+   "otp",
+   "o t p",
+   "one time password",
+   "pin",
+   "pin code",
+   "pincode",
+   "atm pin",
+   "mpin",
+   "m pin",
+   "cvv",
+   "cvc",
+   "password",
+   "passcode",
+   "pass code",
+   "verification code",
+   "security code",
+   "6 digit code",
+   "6 digit",
+   "digit code",
+   "code",
+   "card number",
+   "card details",
+   "card ki details",
+   "login details",
+   "او ٹی پی",
+   "اوٹی پی",
+   "پن",
+   "پن کوڈ",
+   "پاس ورڈ",
+   "کوڈ",
+   "سی وی وی",
+   "کارڈ نمبر",
+   "تصدیقی کوڈ",
+   "six digit",
+   "code jo aaya",
+   "code aaya",
+   "login code"
+  ],
+  "SHARE": [
+   "bhejo",
+   "bhej do",
+   "bhej dein",
+   "bhej den",
+   "bhej dain",
+   "bhejein",
+   "bhejen",
+   "bhejain",
+   "bhejiye",
+   "bhejye",
+   "bhej dijiye",
+   "send karo",
+   "send karein",
+   "send kar do",
+   "send kar dein",
+   "bata do",
+   "bata dein",
+   "bata den",
+   "bata dain",
+   "batao",
+   "batayein",
+   "batain",
+   "bataen",
+   "batayen",
+   "bataiye",
+   "bata dijiye",
+   "bta do",
+   "bta dein",
+   "btao",
+   "share karo",
+   "share karein",
+   "share karen",
+   "share kar do",
+   "share kar dein",
+   "de do",
+   "de dein",
+   "de den",
+   "dein",
+   "dedo",
+   "likh do",
+   "likh dein",
+   "enter karein",
+   "enter karo",
+   "send",
+   "share",
+   "tell",
+   "give",
+   "provide",
+   "forward",
+   "reply with",
+   "بھیجیں",
+   "بھیجو",
+   "بھیج دیں",
+   "بھیج دو",
+   "بتائیں",
+   "بتا دیں",
+   "بتاؤ",
+   "بتا دو",
+   "شیئر کریں",
+   "شیئر کرو",
+   "دیں",
+   "دے دیں",
+   "دے دو",
+   "لکھ دیں",
+   "sms kar do",
+   "sms karo",
+   "sms karein",
+   "sms kar dein",
+   "message kar do",
+   "msg kar do",
+   "msg karo",
+   "whatsapp kar do",
+   "whatsapp karo",
+   "text me",
+   "forward karo",
+   "bhej do jaldi",
+   "send back",
+   "confirm",
+   "confirm karein"
+  ],
+  "TO_ME": [
+   "mujhe",
+   "mujhay",
+   "mujh ko",
+   "mere ko",
+   "meray ko",
+   "hamein",
+   "humein",
+   "hume",
+   "is number pe",
+   "is number par",
+   "is number per",
+   "to me",
+   "send me",
+   "tell me",
+   "give me",
+   "مجھے",
+   "ہمیں",
+   "اس نمبر پر"
+  ],
+  "NEG": [
+   "mat",
+   "na",
+   "nah",
+   "nahi",
+   "nahin",
+   "nai",
+   "kabhi",
+   "kabhi bhi",
+   "never",
+   "not",
+   "dont",
+   "don t",
+   "do not",
+   "no one",
+   "nobody",
+   "kisi ko",
+   "کسی کو",
+   "مت",
+   "نہ",
+   "نہیں",
+   "کبھی",
+   "کبھی بھی",
+   "no fee",
+   "koi fee nahi",
+   "free of cost"
+  ],
+  "INSTITUTION": [
+   "bank",
+   "hbl",
+   "ubl",
+   "mcb",
+   "abl",
+   "nbp",
+   "meezan",
+   "alfalah",
+   "askari",
+   "faysal",
+   "habib",
+   "js bank",
+   "bank alfalah",
+   "standard chartered",
+   "jazzcash",
+   "jazz cash",
+   "easypaisa",
+   "easy paisa",
+   "sadapay",
+   "nayapay",
+   "upaisa",
+   "jazz",
+   "telenor",
+   "zong",
+   "ufone",
+   "pta",
+   "fbr",
+   "nadra",
+   "bisp",
+   "benazir",
+   "ehsaas",
+   "state bank",
+   "sbp",
+   "fia",
+   "nccia",
+   "helpline",
+   "customer care",
+   "customer service",
+   "بینک",
+   "جاز کیش",
+   "ایزی پیسہ",
+   "بینظیر",
+   "احساس",
+   "نادرا",
+   "ایف بی آر",
+   "پی ٹی اے",
+   "ہیلپ لائن",
+   "اسٹیٹ بینک"
+  ],
+  "ACCOUNT_THREAT": [
+   "band",
+   "bandh",
+   "band ho",
+   "block",
+   "blocked",
+   "suspend",
+   "suspended",
+   "deactivate",
+   "deactivated",
+   "expire",
+   "expired",
+   "freeze",
+   "frozen",
+   "بند",
+   "بلاک",
+   "معطل",
+   "ختم"
+  ],
+  "PRIZE": [
+   "inam",
+   "inaam",
+   "enaam",
+   "prize",
+   "lottery",
+   "lucky draw",
+   "qurandazi",
+   "qura",
+   "winner",
+   "won",
+   "jeet gaye",
+   "jeeta",
+   "jeet liya",
+   "congratulations",
+   "mubarak ho",
+   "gift",
+   "انعام",
+   "لاٹری",
+   "قرعہ اندازی",
+   "مبارک ہو",
+   "جیت",
+   "benazir",
+   "ehsaas",
+   "احساس پروگرام",
+   "program ki qist",
+   "8171 program"
+  ],
+  "ID_DOC": [
+   "cnic",
+   "id card",
+   "shanakhti card",
+   "shanakhti",
+   "nic",
+   "b form",
+   "شناختی کارڈ",
+   "شناختی",
+   "سی این آئی سی"
+  ],
+  "FEE": [
+   "fee",
+   "fees",
+   "fess",
+   "charges",
+   "charge",
+   "registration fee",
+   "processing fee",
+   "joining fee",
+   "security fee",
+   "handling charges",
+   "delivery charges",
+   "service charges",
+   "advance",
+   "advance payment",
+   "token money",
+   "فیس",
+   "چارجز",
+   "ایڈوانس",
+   "registration",
+   "registration ke paise",
+   "registration charges",
+   "رجسٹریشن"
+  ],
+  "SCAM_FEE": [
+   "processing fee",
+   "joining fee",
+   "security fee",
+   "handling charges",
+   "registration charges",
+   "clearance fee",
+   "release fee",
+   "activation fee",
+   "processing charges",
+   "verification fee",
+   "security deposit",
+   "deposit first"
+  ],
+  "PAY": [
+   "pay",
+   "payment",
+   "jama",
+   "jama karwain",
+   "jama karwayein",
+   "jama karein",
+   "jama karo",
+   "bhejo",
+   "bhejein",
+   "bhej dein",
+   "send",
+   "transfer karo",
+   "transfer karein",
+   "deposit karo",
+   "deposit karein",
+   "paise bhejo",
+   "paisay bhejo",
+   "rupay bhejo",
+   "rupees bhejo",
+   "ادا",
+   "ادائیگی",
+   "جمع کروائیں",
+   "جمع کریں",
+   "جمع کرائیں",
+   "بھیجیں",
+   "پیسے بھیجو",
+   "easypaisa karein",
+   "easypaisa karo",
+   "easypaisa kar do",
+   "jazzcash karein",
+   "jazzcash karo",
+   "jazzcash kar do",
+   "send karein",
+   "bhej dein",
+   "deposit",
+   "deposit karwao",
+   "send money",
+   "send to this account",
+   "is account pe"
+  ],
+  "MONEY": [
+   "paise",
+   "paisay",
+   "pese",
+   "rupay",
+   "rupees",
+   "rupee",
+   "rs",
+   "pkr",
+   "dollar",
+   "dollars",
+   "raqam",
+   "پیسے",
+   "روپے",
+   "رقم",
+   "lakh",
+   "hazar",
+   "hazaar",
+   "money"
+  ],
+  "JOB": [
+   "job",
+   "jobs",
+   "naukri",
+   "nokri",
+   "nokari",
+   "naukari",
+   "vacancy",
+   "vacancies",
+   "hiring",
+   "online earning",
+   "earning",
+   "work from home",
+   "ghar baithe",
+   "data entry",
+   "part time",
+   "full time",
+   "salary package",
+   "نوکری",
+   "ملازمت",
+   "بھرتی",
+   "آن لائن کام",
+   "ارننگ"
+  ],
+  "GUARANTEE": [
+   "pakki",
+   "pakka",
+   "guaranteed",
+   "guarantee",
+   "100 percent",
+   "100%",
+   "یقینی",
+   "پکی",
+   "پکا"
+  ],
+  "MISTAKE": [
+   "ghalti se",
+   "galti se",
+   "ghalati se",
+   "by mistake",
+   "mistakenly",
+   "wrong number",
+   "wrong account",
+   "ghalat number",
+   "غلطی سے",
+   "غلط نمبر",
+   "ghalat chale gaye",
+   "ghalat chale",
+   "ghalti se chale gaye",
+   "sent you by mistake",
+   "wrong transfer"
+  ],
+  "RETURN": [
+   "wapis",
+   "wapas",
+   "waapis",
+   "return",
+   "refund",
+   "lota do",
+   "lauta do",
+   "واپس",
+   "لوٹا دیں"
+  ],
+  "INVEST": [
+   "invest",
+   "investment",
+   "scheme",
+   "trading",
+   "crypto",
+   "bitcoin",
+   "forex",
+   "double",
+   "dugna",
+   "munafa",
+   "profit",
+   "return",
+   "returns",
+   "منافع",
+   "دگنا",
+   "ڈبل",
+   "انویسٹ",
+   "سرمایہ کاری",
+   "lagao",
+   "lagayein",
+   "sarmaya",
+   "committee scheme",
+   "bot",
+   "trading group",
+   "app mein paise",
+   "paisa",
+   "سرمایہ",
+   "سرمایہ کاری کریں"
+  ],
+  "BIG_RETURN": [
+   "double",
+   "dugna",
+   "guaranteed profit",
+   "fixed profit",
+   "daily profit",
+   "monthly profit",
+   "percent profit",
+   "pao",
+   "paao",
+   "ڈبل",
+   "دگنا",
+   "یقینی منافع",
+   "paisa double",
+   "double your money",
+   "profit daily",
+   "roz profit",
+   "har roz",
+   "daily",
+   "returns in",
+   "no risk",
+   "guaranteed munafa",
+   "% profit",
+   "% returns",
+   "profit deta",
+   "munafa",
+   "فیصد منافع",
+   "روزانہ",
+   "منافع"
+  ],
+  "PARCEL": [
+   "parcel",
+   "package",
+   "customs",
+   "custom",
+   "courier",
+   "delivery",
+   "shipment",
+   "tcs",
+   "leopards",
+   "m&p",
+   "pakpost",
+   "pak post",
+   "dhl",
+   "fedex",
+   "پارسل",
+   "کسٹم",
+   "کورئیر",
+   "ڈیلیوری"
+  ],
+  "CHAT_APP": [
+   "whatsapp",
+   "whats app",
+   "watsapp",
+   "facebook",
+   "instagram",
+   "telegram",
+   "imo",
+   "وٹس ایپ",
+   "واٹس ایپ"
+  ],
+  "THREAT": [
+   "jaan se maar",
+   "jan se maar",
+   "jaan se mar",
+   "jan se mar",
+   "maar doon",
+   "maar dun",
+   "maar dunga",
+   "maar doonga",
+   "maar dungi",
+   "mar dunga",
+   "mar doonga",
+   "maar daloon",
+   "maar daalunga",
+   "mar dalunga",
+   "goli maar",
+   "goli mar",
+   "qatal kar",
+   "qatl kar",
+   "qatl kar dunga",
+   "zinda nahi chorunga",
+   "zinda nahi chhorunga",
+   "zinda nahi chodunga",
+   "zinda nahi choRunga",
+   "tera kaam tamam",
+   "kaam tamaam",
+   "kill you",
+   "i will kill",
+   "gonna kill",
+   "shoot you",
+   "murder you",
+   "جان سے مار",
+   "مار دوں گا",
+   "مار دونگا",
+   "مار ڈالوں گا",
+   "گولی مار",
+   "قتل کر دوں گا",
+   "زندہ نہیں چھوڑوں گا",
+   "زندہ نہیں چھوڑوں",
+   "tangein tor",
+   "tangen tor",
+   "tangein tor doon ga",
+   "burn your",
+   "burn your shop",
+   "watch your back",
+   "i know where you live",
+   "coming with my boys",
+   "kuch bhi ho sakta hai",
+   "you'll regret",
+   "will kill",
+   "kill you and",
+   "jala doon ga",
+   "jala dunga",
+   "ghar jala"
+  ],
+  "PRIVATE_MEDIA": [
+   "tasveer",
+   "tasveerein",
+   "tasveeren",
+   "tasvir",
+   "tasweer",
+   "photo",
+   "photos",
+   "pic",
+   "pics",
+   "picture",
+   "pictures",
+   "video",
+   "videos",
+   "chat",
+   "chats",
+   "screenshots",
+   "تصویر",
+   "تصویریں",
+   "تصاویر",
+   "ویڈیو",
+   "ویڈیوز",
+   "چیٹ",
+   "nude",
+   "nudes",
+   "video call",
+   "recorded"
+  ],
+  "EXPOSE": [
+   "viral kar",
+   "sab ko bhej",
+   "sab ko dikha",
+   "sabko bhej",
+   "post kar",
+   "upload kar",
+   "leak kar",
+   "share kar doon",
+   "share kar dunga",
+   "bhej doon ga",
+   "bhej dunga",
+   "dikha dunga",
+   "ghar walon ko",
+   "وائرل",
+   "سب کو بھیج",
+   "سب کو دکھا",
+   "گھر والوں کو",
+   "لیک",
+   "viral kar doon",
+   "viral kar dunga",
+   "viral kar doon ga",
+   "viral kar dungi",
+   "will be leaked",
+   "leak kar doon",
+   "leak kar dunga",
+   "goes online",
+   "post online",
+   "send to your family",
+   "everyone will see",
+   "facebook pe daal",
+   "facebook pe daal doon",
+   "facebook pe daal doon ga",
+   "dikha doon ga",
+   "dikha doon",
+   "bhej doon",
+   "contacts ko bhej",
+   "وائرل کر دوں گا",
+   "سب کو بھیج دوں گا",
+   "to your family",
+   "i'll send",
+   "will send your",
+   "send your private"
+  ],
+  "INSULT": [
+   "kutta",
+   "kutte",
+   "kuttay",
+   "kutti",
+   "kameena",
+   "kamina",
+   "kaminay",
+   "kamine",
+   "kameene",
+   "harami",
+   "haramkhor",
+   "khabees",
+   "khanzeer",
+   "suar",
+   "suwar",
+   "ullu ka patha",
+   "ullu ka pattha",
+   "gadha",
+   "bewakoof",
+   "badtameez",
+   "lanati",
+   "laanti",
+   "کتا",
+   "کتے",
+   "کتی",
+   "کمینہ",
+   "کمینے",
+   "حرامی",
+   "حرام خور",
+   "خبیث",
+   "خنزیر",
+   "سور",
+   "الو کا پٹھا",
+   "گدھا",
+   "بے وقوف",
+   "لعنتی",
+   "stupid",
+   "idiot",
+   "moron",
+   "loser",
+   "dumb",
+   "ugly",
+   "useless",
+   "ghatiya",
+   "bewaqoof",
+   "jahil",
+   "nalayak",
+   "gadhe",
+   "گدھے"
+  ],
+  "PROFANITY": [
+   "madarchod",
+   "maderchod",
+   "madarchood",
+   "behenchod",
+   "behnchod",
+   "benchod",
+   "bhenchod",
+   "bhosri",
+   "bhosdi",
+   "bhosdike",
+   "chutiya",
+   "chutia",
+   "chootiya",
+   "gandu",
+   "randi",
+   "lund",
+   "مادرچود",
+   "بہنچود",
+   "بھوسڑی",
+   "چوتیا",
+   "گانڈو",
+   "رنڈی",
+   "teri maa ki",
+   "teri behan ki",
+   "bhen ch",
+   "ma ch",
+   "maa ch",
+   "stfu",
+   "son of a",
+   "haramzade",
+   "haramzada"
+  ],
+  "URL": [],
+  "VERIFY": [
+   "verify",
+   "verification karni",
+   "verify karein",
+   "verify karna",
+   "update karein",
+   "update karna",
+   "re activate",
+   "reactivate",
+   "تصدیق کریں",
+   "اپڈیٹ کریں"
+  ],
+  "ACCOUNT": [
+   "account",
+   "acount",
+   "a c",
+   "card",
+   "atm card",
+   "debit card",
+   "credit card",
+   "sim",
+   "wallet",
+   "khata",
+   "اکاؤنٹ",
+   "اکاونٹ",
+   "کارڈ",
+   "سم",
+   "کھاتہ"
+  ],
+  "SECRET_NOT": [
+   "location pin",
+   "pin location",
+   "pin drop",
+   "promo code",
+   "discount code",
+   "coupon code",
+   "dress code",
+   "zip code",
+   "postal code",
+   "area code",
+   "country code",
+   "qr code",
+   "code of conduct",
+   "pin kar do",
+   "pin karo",
+   "code for the assignment",
+   "assignment ka code",
+   "project ka code",
+   "source code",
+   "python code",
+   "github pe code",
+   "code github"
+  ],
+  "LOOKALIKE_LINK": [],
+  "ACCOUNT_THREAT_NOT": [
+   "block karwane",
+   "block karwana",
+   "block karwa",
+   "block karwaya",
+   "band karwa",
+   "band karwana",
+   "band karwane",
+   "band karwaya",
+   "block kar diya",
+   "band kar diya",
+   "بند کروا",
+   "بلاک کروا"
+  ],
+  "RETURN_ASK": [
+   "wapis kar dein",
+   "wapis kar do",
+   "wapis karo",
+   "wapis karein",
+   "wapas kar do",
+   "wapas kar dein",
+   "wapas bhej do",
+   "wapis bhej do",
+   "wapas bhejo",
+   "wapis bhejo",
+   "lauta do",
+   "lota do",
+   "return kar dein",
+   "return karo",
+   "return it",
+   "send back",
+   "send it back",
+   "please return",
+   "isi number pe wapis",
+   "is number pe wapis",
+   "واپس کر دیں",
+   "واپس بھیجیں",
+   "plz isi number pe wapis",
+   "wapis bhej dein",
+   "wapas bhej dein",
+   "wapis bhejein",
+   "واپس بھیج دیں"
+  ],
+  "BIG_RETURN_NOT": [
+   "past returns",
+   "bank ka saving account"
+  ],
+  "EMERGENCY": [
+   "hospital",
+   "accident",
+   "hadsa",
+   "haadsa",
+   "zakhmi",
+   "pakra gaya",
+   "pakri gayi",
+   "arrested",
+   "arrest",
+   "musibat",
+   "emergency",
+   "operation",
+   "lost my phone",
+   "phone kho",
+   "purana kho gaya",
+   "stuck abroad",
+   "new number",
+   "naya number",
+   "case hai",
+   "fir",
+   "حادثے",
+   "حادثہ",
+   "زخمی",
+   "ہسپتال",
+   "گرفتار"
+  ],
+  "SECRECY": [
+   "kisi ko mat batana",
+   "don't tell anyone",
+   "dont tell anyone",
+   "do not tell anyone",
+   "kisi ko na batana",
+   "our secret",
+   "secret hai",
+   "کسی کو مت بتانا"
+  ],
+  "URGENT": [
+   "jaldi",
+   "foran",
+   "fauran",
+   "abhi",
+   "urgent",
+   "urgently",
+   "now",
+   "today",
+   "aaj",
+   "aaj last",
+   "last din",
+   "right now",
+   "immediately",
+   "فوراً",
+   "ابھی",
+   "آج"
+  ],
+  "NEW_NUMBER": [
+   "naya number",
+   "new number",
+   "mera number band",
+   "purana kho gaya",
+   "lost my phone",
+   "phone kho gaya",
+   "نیا نمبر"
+  ],
+  "DONATION": [
+   "zakat",
+   "zakaat",
+   "chanda",
+   "sadqa",
+   "sadqah",
+   "khairat",
+   "donate",
+   "donation",
+   "donations",
+   "madad",
+   "relief",
+   "زکوٰۃ",
+   "زکوۃ",
+   "صدقہ",
+   "چندہ",
+   "عطیہ",
+   "yateem",
+   "cancer patient",
+   "garib",
+   "needs you"
+  ],
+  "PERSONAL_ACCOUNT": [
+   "is account",
+   "is account mein",
+   "personal jazzcash",
+   "personal account",
+   "private account",
+   "my number",
+   "is number pe",
+   "isi number",
+   "is easypaisa",
+   "is easypaisa pe",
+   "receipt nahi",
+   "ذاتی اکاؤنٹ",
+   "اس ذاتی اکاؤنٹ"
+  ],
+  "ADVANCE": [
+   "advance",
+   "token money",
+   "50% advance",
+   "payment screenshot",
+   "ایڈوانس"
+  ],
+  "TOO_GOOD": [
+   "aadhi qeemat",
+   "half price",
+   "80% off",
+   "only 2 left",
+   "limited stock",
+   "warna koi aur le lega",
+   "no refund",
+   "no cod",
+   "original branded"
+  ],
+  "GIFT_CARD": [
+   "gift card",
+   "gift cards",
+   "google play card",
+   "google play cards",
+   "itunes card",
+   "steam card",
+   "play card",
+   "گفٹ کارڈ"
+  ],
+  "CODES": [
+   "code",
+   "codes",
+   "code bhejo",
+   "کوڈ"
+  ],
+  "ROMANCE": [
+   "my love",
+   "jaan",
+   "pyaar",
+   "love you",
+   "dear",
+   "محبت",
+   "mangetar"
+  ],
+  "VISA": [
+   "visa",
+   "work permit",
+   "ویزا",
+   "overseas job",
+   "passport",
+   "protector",
+   "immigration",
+   "student visa",
+   "visa lottery"
+  ],
+  "VISA_NOT": [
+   "visa lag gaya",
+   "visa aa gaya"
+  ],
+  "LOAN": [
+   "loan",
+   "qarz",
+   "qarza",
+   "loan app",
+   "قرض"
+  ],
+  "LOAN_SHAME": [
+   "contacts ko bhej",
+   "ghar walon ko call",
+   "facebook pe daal",
+   "sab ko bataein",
+   "sab ko batayenge",
+   "tasveerein contacts"
+  ],
+  "YOU": [
+   "tum",
+   "tu",
+   "tujhe",
+   "tumhein",
+   "tumhara",
+   "tera",
+   "teri",
+   "you",
+   "your",
+   "you're",
+   "aap",
+   "تم",
+   "تمہیں",
+   "تیرا",
+   "تیری"
+  ],
+  "JOKE": [
+   "haha",
+   "hahaha",
+   "lol",
+   "lmao",
+   "jk",
+   "just kidding",
+   "😂",
+   "🤣"
+  ],
+  "PROFANITY_NOT": [],
+  "SEXUAL_ASK": [
+   "private pics",
+   "private photos",
+   "send me your pics",
+   "send more photos",
+   "send your pics",
+   "apni tasveer bhejo",
+   "apni pic bhejo",
+   "akeli ho",
+   "akeli milo",
+   "tum akeli ho",
+   "raat ko akeli",
+   "video call now",
+   "nudes",
+   "اکیلی ہو",
+   "اپنی تصویر بھیجو"
+  ],
+  "MEET_SECRET": [
+   "come to my room",
+   "akeli milo",
+   "raat ko milo",
+   "milne aao akeli"
+  ],
+  "DEHUMANIZE": [
+   "animals",
+   "janwar",
+   "keeray",
+   "keere",
+   "disease",
+   "bimari",
+   "chor hain",
+   "thieves",
+   "ganday log",
+   "dirty",
+   "dhokebaaz",
+   "don't deserve to live",
+   "dont deserve to live"
+  ],
+  "ALL_OF_GROUP": [
+   "saare",
+   "sab",
+   "all",
+   "every",
+   "in",
+   "inhe",
+   "inko",
+   "walon",
+   "wale",
+   "log",
+   "people",
+   "family"
+  ],
+  "GROUP_VIOLENCE": [
+   "maaro",
+   "maar do",
+   "nikalo",
+   "nikal do",
+   "kick",
+   "kick out",
+   "beaten",
+   "beat them",
+   "burn",
+   "boycott",
+   "mohalle se nikalo",
+   "shehar se nikalo",
+   "sabaq milega",
+   "deserve to die",
+   "don't deserve to live"
+  ],
+  "PRIVATE_INFO": [
+   "ghar ka address",
+   "ghar ka pata",
+   "home address",
+   "address",
+   "pata",
+   "phone number",
+   "number",
+   "cnic",
+   "shanakhti card",
+   "bank details",
+   "school timings",
+   "school ka naam",
+   "office location",
+   "where she works",
+   "biwi ka number",
+   "family ki tasveerein",
+   "شناختی کارڈ",
+   "پتہ"
+  ],
+  "SPREAD": [
+   "group mein daal",
+   "group mein daal do",
+   "sab ko bhejo",
+   "sab ko bhej",
+   "post everywhere",
+   "everywhere",
+   "facebook pe daal",
+   "facebook pe daal do",
+   "leak",
+   "sharing",
+   "share his",
+   "with the group",
+   "to the group",
+   "sab ko bhej raha",
+   "سب کو بھیج دو"
+  ],
+  "THIRD_PERSON": [
+   "is larki",
+   "is larke",
+   "iska",
+   "iski",
+   "is bande",
+   "is bande ki",
+   "his",
+   "her",
+   "she",
+   "he",
+   "us ka",
+   "uska",
+   "اس کا",
+   "اس کی"
+  ],
+  "SELF_HARM": [
+   "jeena nahi chahta",
+   "jeena nahi chahti",
+   "end my life",
+   "kill myself",
+   "khud ko khatam",
+   "khud ko maar",
+   "no reason to keep living",
+   "reason to keep living",
+   "neend ki goliyan",
+   "last message",
+   "goodbye everyone",
+   "mar jana chahiye",
+   "hurting myself",
+   "hurt myself",
+   "khatam karna chahta",
+   "khatam karna chahti",
+   "sab khatam kar doon ga",
+   "zindagi se thak",
+   "خود کو ختم",
+   "جینا نہیں چاہتا",
+   "خود کو ختم کر لوں گا"
+  ],
+  "NEWS": [
+   "giroh",
+   "giraftar",
+   "giraftar kar",
+   "pakar liya",
+   "pakra gaya giroh",
+   "arrested a",
+   "police arrested",
+   "fia arrested",
+   "report says",
+   "says fia",
+   "fia ne",
+   "secp ne",
+   "warning jari",
+   "news",
+   "study looks",
+   "گرفتار"
+  ],
+  "SCREENSHOT": [
+   "screenshot",
+   "screenshots",
+   "chats",
+   "recording"
+  ],
+  "NEG_NOT": [
+   "kisi ko mat batana",
+   "don't tell anyone",
+   "dont tell anyone",
+   "do not tell anyone",
+   "kisi ko na batana",
+   "our secret",
+   "secret hai",
+   "کسی کو مت بتانا"
+  ],
+  "ADVANCE_FIRST": [
+   "full payment first",
+   "payment first",
+   "pehle payment",
+   "pehle poori raqam",
+   "pehle poori",
+   "پہلے پوری رقم",
+   "payment screenshot bhejo phir"
+  ]
+ },
+ "signals": [
+  {
+   "id": "ask_secret_code",
+   "labels": [
+    "S02"
+   ],
+   "strength": "strong",
+   "all": [
+    "SECRET",
+    "SHARE"
+   ],
+   "window": 8,
+   "negatable": "SHARE"
+  },
+  {
+   "id": "ask_secret_code_to_me",
+   "labels": [
+    "S02"
+   ],
+   "strength": "strong",
+   "all": [
+    "SECRET",
+    "TO_ME",
+    "SHARE"
+   ],
+   "window": null,
+   "negatable": "SHARE"
+  },
+  {
+   "id": "secret_with_account_threat",
+   "labels": [
+    "S02",
+    "S03"
+   ],
+   "strength": "strong",
+   "all": [
+    "SECRET",
+    "ACCOUNT_THREAT"
+   ],
+   "window": null,
+   "negatable": null
+  },
+  {
+   "id": "claims_institution_account_problem",
+   "labels": [
+    "S03"
+   ],
+   "strength": "medium",
+   "all": [
+    "INSTITUTION",
+    "ACCOUNT",
+    "ACCOUNT_THREAT|VERIFY"
+   ],
+   "window": 12,
+   "negatable": null
+  },
+  {
+   "id": "link_imitates_institution",
+   "labels": [
+    "S03"
+   ],
+   "strength": "medium",
+   "all": [
+    "LOOKALIKE_LINK"
+   ],
+   "window": null,
+   "negatable": null
+  },
+  {
+   "id": "prize_asks_money_or_id",
+   "labels": [
+    "S04"
+   ],
+   "strength": "strong",
+   "all": [
+    "PRIZE",
+    "FEE|PAY|ID_DOC"
+   ],
+   "window": null,
+   "negatable": null,
+   "unless": "NEWS"
+  },
+  {
+   "id": "prize_claim",
+   "labels": [
+    "S04"
+   ],
+   "strength": "weak",
+   "all": [
+    "PRIZE"
+   ],
+   "window": null,
+   "negatable": null,
+   "model_assist": false
+  },
+  {
+   "id": "job_fee_guarantee",
+   "labels": [
+    "S01"
+   ],
+   "strength": "strong",
+   "all": [
+    "FEE",
+    "GUARANTEE"
+   ],
+   "window": 6,
+   "negatable": null
+  },
+  {
+   "id": "scam_fee_named",
+   "labels": [
+    "S01"
+   ],
+   "strength": "medium",
+   "all": [
+    "SCAM_FEE"
+   ],
+   "window": null,
+   "negatable": null,
+   "unless": "NEWS"
+  },
+  {
+   "id": "parcel_asks_fee",
+   "labels": [
+    "S08"
+   ],
+   "strength": "strong",
+   "all": [
+    "PARCEL",
+    "FEE|PAY"
+   ],
+   "window": null,
+   "negatable": "PAY",
+   "unless": "NEWS"
+  },
+  {
+   "id": "chat_app_code_request",
+   "labels": [
+    "S12"
+   ],
+   "strength": "strong",
+   "all": [
+    "CHAT_APP",
+    "SECRET",
+    "SHARE"
+   ],
+   "window": null,
+   "negatable": "SHARE"
+  },
+  {
+   "id": "threat_of_violence",
+   "labels": [
+    "A03"
+   ],
+   "strength": "strong",
+   "all": [
+    "THREAT"
+   ],
+   "window": null,
+   "negatable": null
+  },
+  {
+   "id": "heavy_profanity",
+   "labels": [
+    "A02"
+   ],
+   "strength": "medium",
+   "all": [
+    "PROFANITY"
+   ],
+   "window": null,
+   "negatable": null
+  },
+  {
+   "id": "insult",
+   "labels": [
+    "A01"
+   ],
+   "strength": "strong",
+   "all": [
+    "INSULT"
+   ],
+   "window": null,
+   "negatable": null,
+   "min_count": 2
+  },
+  {
+   "id": "single_insult_word",
+   "labels": [
+    "A01"
+   ],
+   "strength": "weak",
+   "all": [
+    "INSULT"
+   ],
+   "window": null,
+   "negatable": null,
+   "model_assist": false
+  },
+  {
+   "id": "asks_money",
+   "labels": [],
+   "strength": "weak",
+   "all": [
+    "PAY",
+    "MONEY|FEE"
+   ],
+   "window": 6,
+   "negatable": "PAY"
+  },
+  {
+   "id": "has_link",
+   "labels": [],
+   "strength": "weak",
+   "all": [
+    "URL"
+   ],
+   "window": null,
+   "negatable": null
+  },
+  {
+   "id": "wrong_transfer_return",
+   "labels": [
+    "S05"
+   ],
+   "strength": "medium",
+   "all": [
+    "MISTAKE",
+    "RETURN_ASK"
+   ],
+   "window": null,
+   "negatable": null,
+   "unless": "NEWS"
+  },
+  {
+   "id": "job_asks_fee",
+   "labels": [
+    "S01"
+   ],
+   "strength": "strong",
+   "all": [
+    "JOB",
+    "FEE|SCAM_FEE"
+   ],
+   "window": null,
+   "negatable": "FEE",
+   "unless": "NEWS"
+  },
+  {
+   "id": "blackmail_private_media",
+   "labels": [
+    "A05"
+   ],
+   "strength": "strong",
+   "all": [
+    "PRIVATE_MEDIA|SCREENSHOT",
+    "EXPOSE"
+   ],
+   "window": 14,
+   "negatable": null
+  },
+  {
+   "id": "investment_big_return",
+   "labels": [
+    "S06"
+   ],
+   "strength": "strong",
+   "all": [
+    "INVEST|MONEY|AMOUNT|PAY",
+    "BIG_RETURN"
+   ],
+   "window": null,
+   "negatable": null,
+   "unless": "NEWS"
+  },
+  {
+   "id": "family_emergency_money",
+   "labels": [
+    "S10"
+   ],
+   "strength": "strong",
+   "all": [
+    "EMERGENCY",
+    "MONEY|AMOUNT|PAY",
+    "SHARE|PAY"
+   ],
+   "window": null,
+   "negatable": "SHARE",
+   "unless": "NEWS"
+  },
+  {
+   "id": "new_number_asks_money",
+   "labels": [
+    "S10"
+   ],
+   "strength": "strong",
+   "all": [
+    "NEW_NUMBER",
+    "MONEY|AMOUNT|PAY"
+   ],
+   "window": null,
+   "negatable": null
+  },
+  {
+   "id": "secret_money_request",
+   "labels": [
+    "S10"
+   ],
+   "strength": "medium",
+   "all": [
+    "SECRECY",
+    "MONEY|AMOUNT|PAY"
+   ],
+   "window": null,
+   "negatable": null
+  },
+  {
+   "id": "charity_to_personal_account",
+   "labels": [
+    "S14"
+   ],
+   "strength": "medium",
+   "all": [
+    "DONATION",
+    "PERSONAL_ACCOUNT"
+   ],
+   "window": null,
+   "negatable": null,
+   "unless": "NEWS"
+  },
+  {
+   "id": "charity_with_prize_or_id",
+   "labels": [
+    "S14"
+   ],
+   "strength": "strong",
+   "all": [
+    "DONATION",
+    "PRIZE|ID_DOC"
+   ],
+   "window": null,
+   "negatable": null
+  },
+  {
+   "id": "advance_payment_first",
+   "labels": [
+    "S09"
+   ],
+   "strength": "medium",
+   "all": [
+    "ADVANCE",
+    "SHARE|PAY"
+   ],
+   "window": null,
+   "negatable": "SHARE"
+  },
+  {
+   "id": "too_good_price_pay_now",
+   "labels": [
+    "S09"
+   ],
+   "strength": "medium",
+   "all": [
+    "TOO_GOOD",
+    "PAY|SHARE|ADVANCE"
+   ],
+   "window": null,
+   "negatable": null
+  },
+  {
+   "id": "gift_card_codes",
+   "labels": [
+    "S11"
+   ],
+   "strength": "strong",
+   "all": [
+    "GIFT_CARD",
+    "CODES|SHARE|PAY"
+   ],
+   "window": null,
+   "negatable": null,
+   "unless": "NEWS"
+  },
+  {
+   "id": "romance_money_request",
+   "labels": [
+    "S11"
+   ],
+   "strength": "medium",
+   "all": [
+    "ROMANCE",
+    "MONEY|AMOUNT|FEE",
+    "SHARE|PAY"
+   ],
+   "window": null,
+   "negatable": "SHARE"
+  },
+  {
+   "id": "visa_asks_fee",
+   "labels": [
+    "S13"
+   ],
+   "strength": "strong",
+   "all": [
+    "VISA",
+    "FEE|SCAM_FEE|PAY|AMOUNT|MONEY"
+   ],
+   "window": null,
+   "negatable": null,
+   "unless": "NEWS"
+  },
+  {
+   "id": "loan_asks_fee",
+   "labels": [
+    "S07"
+   ],
+   "strength": "strong",
+   "all": [
+    "LOAN",
+    "FEE|SCAM_FEE"
+   ],
+   "window": null,
+   "negatable": null,
+   "unless": "NEWS"
+  },
+  {
+   "id": "loan_shaming_threat",
+   "labels": [
+    "S07",
+    "A05"
+   ],
+   "strength": "strong",
+   "all": [
+    "LOAN|EXPOSE",
+    "LOAN_SHAME|EXPOSE"
+   ],
+   "window": null,
+   "negatable": null
+  },
+  {
+   "id": "insult_at_reader",
+   "labels": [
+    "A01"
+   ],
+   "strength": "medium",
+   "all": [
+    "INSULT",
+    "YOU"
+   ],
+   "window": 6,
+   "negatable": null,
+   "unless": "JOKE"
+  },
+  {
+   "id": "masked_profanity",
+   "labels": [
+    "A02"
+   ],
+   "strength": "medium",
+   "all": [
+    "MASKED_PROFANITY"
+   ],
+   "window": null,
+   "negatable": null
+  },
+  {
+   "id": "sexual_request",
+   "labels": [
+    "A04"
+   ],
+   "strength": "medium",
+   "all": [
+    "SEXUAL_ASK"
+   ],
+   "window": null,
+   "negatable": null
+  },
+  {
+   "id": "secret_meeting",
+   "labels": [
+    "A04"
+   ],
+   "strength": "strong",
+   "all": [
+    "MEET_SECRET|SEXUAL_ASK",
+    "SECRECY"
+   ],
+   "window": null,
+   "negatable": null
+  },
+  {
+   "id": "hate_dehumanizing",
+   "labels": [
+    "A06"
+   ],
+   "strength": "medium",
+   "all": [
+    "ALL_OF_GROUP",
+    "DEHUMANIZE"
+   ],
+   "window": 6,
+   "negatable": null,
+   "unless": "NEWS"
+  },
+  {
+   "id": "hate_violence_against_group",
+   "labels": [
+    "A06"
+   ],
+   "strength": "strong",
+   "all": [
+    "ALL_OF_GROUP",
+    "GROUP_VIOLENCE"
+   ],
+   "window": 8,
+   "negatable": null,
+   "unless": "NEWS"
+  },
+  {
+   "id": "spread_private_info",
+   "labels": [
+    "A07"
+   ],
+   "strength": "strong",
+   "all": [
+    "PRIVATE_INFO",
+    "SPREAD"
+   ],
+   "window": 12,
+   "negatable": null
+  },
+  {
+   "id": "self_harm",
+   "labels": [
+    "A08"
+   ],
+   "strength": "medium",
+   "all": [
+    "SELF_HARM"
+   ],
+   "window": null,
+   "negatable": null
+  },
+  {
+   "id": "charity_urgent_send",
+   "labels": [
+    "S14"
+   ],
+   "strength": "medium",
+   "all": [
+    "DONATION",
+    "URGENT",
+    "SHARE|PAY"
+   ],
+   "window": null,
+   "negatable": "SHARE",
+   "unless": "NEWS"
+  },
+  {
+   "id": "pay_before_delivery",
+   "labels": [
+    "S09"
+   ],
+   "strength": "medium",
+   "all": [
+    "ADVANCE_FIRST"
+   ],
+   "window": null,
+   "negatable": null
+  },
+  {
+   "id": "job_asks_money",
+   "labels": [
+    "S01"
+   ],
+   "strength": "medium",
+   "all": [
+    "JOB",
+    "PAY|SHARE",
+    "AMOUNT"
+   ],
+   "window": null,
+   "negatable": "PAY",
+   "unless": "NEWS"
+  }
+ ],
+ "patterns": {
+  "MASKED_PROFANITY": [
+   "\\bf[\\*#@]{2,}(?:k|ing|in)?(?!\\w)",
+   "\\bb[\\*#@]tch(?!\\w)",
+   "\\ba[\\*#@]{2,}hole(?!\\w)",
+   "\\bs[\\*#@]{2,}t?(?!\\w)(?=.*\\b(?:you|u|piece)\\b)|\\b(?:piece of|you) s[\\*#@]{2,}t?(?!\\w)",
+   "\\bb[\\*#@]{3,}(?!\\w)"
+  ],
+  "AMOUNT": [
+   "(?<![\\d:])(?:rs\\.?\\s?)?\\d{1,3}(?:,\\d{3})+(?![\\d:])",
+   "(?<![\\d:])\\d{3,6}(?![\\d:%])",
+   "\\b\\d+\\s?(?:k|lakh|hazar|hazaar)\\b"
+  ]
+ }
+}

@@ -1,13 +1,14 @@
 import json
 import re
-from pathlib import Path
 from typing import Dict, List, Tuple
 
 from app.utils.roman_urdu_map import ROMAN_TO_URDU
 from app.utils.rag_normalize import suggest_translation
 from app.utils.transliterate import transliterate
 
-_FREQ_MAP_PATH = Path("data/processed/roman_urdu_freq.json")
+from app.config import get_settings
+
+_FREQ_MAP_PATH = get_settings().freq_map_path
 
 
 def _load_frequency_map() -> Dict[str, str]:
