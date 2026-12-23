@@ -1,6 +1,6 @@
 """Multi-label safety model: XLM-R base + LoRA, one output per A4 label (Phase 4.1-4.5).
 
-Colab (free T4 GPU, ★M5):   python scripts/train_multilabel.py --data data/private/train_v1.jsonl --out /content/drive/MyDrive/urdustack/run2
+Colab (free T4 GPU, ★M5):   python scripts/train_multilabel.py --data data/private/train_v1.jsonl --out /content/drive/MyDrive/urdustack/run3
 Laptop smoke test (CPU):    uv run --group ml python scripts/train_multilabel.py --tiny --max-steps 4
 
 - Splits by group (template/person + near duplicates): no group in two splits (Phase 2.6).
@@ -23,11 +23,14 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from scripts.build_train_set import LABELS  # noqa: E402
-from scripts.evallib import group_split, leaks  # noqa: E402
+from scripts.evallib import leaks, stratified_group_split  # noqa: E402
 
 BASE = "FacebookAI/xlm-roberta-base"
 BASE_REVISION = "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089"
 SPLIT_KEYS = ("template", "person")
+MIN_DEV_POSITIVES = 3
+MAX_FALSE_ALARM = 0.02
+UNTUNED_THRESHOLD = 0.95
 
 
 def load_rows(path: Path) -> list[dict]:
@@ -39,14 +42,17 @@ def to_vec(labels: list[str]) -> list[float]:
 
 
 def calibrate(logits: list[list[float]], y: list[list[float]]) -> tuple[list[float], list[float]]:
-    """Per label: temperature by grid search on log loss, then the threshold with the best F1 (dev only)."""
+    """Per label, on dev only: temperature by grid search on log loss, then the threshold that catches the most
+    positives while flagging at most MAX_FALSE_ALARM of the dev rows without that label.
+
+    A label with fewer than MIN_DEV_POSITIVES dev examples is not tuned: temperature 1.0, threshold UNTUNED_THRESHOLD."""
     temps, ths = [], []
     for j in range(len(LABELS)):
         z = [row[j] for row in logits]
         t = [row[j] for row in y]
-        if sum(t) == 0:  # no dev example of this label: keep neutral values instead of fitting to negatives only
+        if sum(t) < MIN_DEV_POSITIVES:
             temps.append(1.0)
-            ths.append(0.5)
+            ths.append(UNTUNED_THRESHOLD)
             continue
         best_t, best_loss = 1.0, float("inf")
         for temp in [0.5 + 0.1 * k for k in range(46)]:
@@ -58,16 +64,34 @@ def calibrate(logits: list[list[float]], y: list[list[float]]) -> tuple[list[flo
                 best_t, best_loss = temp, loss
         temps.append(round(best_t, 2))
         probs = [1 / (1 + math.exp(-zi / best_t)) for zi in z]
-        best_th, best_f = 0.5, -1.0
+        negatives = max(1, sum(1 for ti in t if ti == 0))
+        best_th, best_tp = UNTUNED_THRESHOLD, -1
         for th in [0.05 * k for k in range(2, 20)]:
             tp = sum(p >= th and ti == 1 for p, ti in zip(probs, t, strict=True))
             fp = sum(p >= th and ti == 0 for p, ti in zip(probs, t, strict=True))
-            fn = sum(p < th and ti == 1 for p, ti in zip(probs, t, strict=True))
-            f = 2 * tp / max(1, 2 * tp + fp + fn)
-            if f > best_f:
-                best_th, best_f = th, f
+            if fp / negatives <= MAX_FALSE_ALARM and tp > best_tp:
+                best_th, best_tp = th, tp
         ths.append(round(best_th, 2))
     return temps, ths
+
+def dev_report(logits: list[list[float]], ys: list[list[float]], temps: list[float],
+               ths: list[float]) -> tuple[dict, dict]:
+    """Per-label counts on dev, plus how many harmless dev rows any label flags and how many risky rows none does."""
+    flagged = [[1 / (1 + math.exp(-row[j] / temps[j])) >= ths[j] for j in range(len(LABELS))] for row in logits]
+    per_label = {}
+    for j, lab in enumerate(LABELS):
+        tp = sum(f[j] and y[j] == 1 for f, y in zip(flagged, ys, strict=True))
+        fp = sum(f[j] and y[j] == 0 for f, y in zip(flagged, ys, strict=True))
+        fn = sum(not f[j] and y[j] == 1 for f, y in zip(flagged, ys, strict=True))
+        n_pos = int(sum(y[j] for y in ys))
+        per_label[lab] = {"dev_positives": n_pos, "status": "tuned" if n_pos >= MIN_DEV_POSITIVES else "not_tuned",
+                          "threshold": ths[j], "tp": tp, "fp": fp, "fn": fn}
+    harmless = [any(f) for f, y in zip(flagged, ys, strict=True) if not any(y)]
+    risky = [any(f) for f, y in zip(flagged, ys, strict=True) if any(y)]
+    summary = {"harmless_dev": len(harmless), "harmless_flagged": sum(harmless),
+               "risky_dev": len(risky), "risky_flagged_any_label": sum(risky)}
+    return summary, per_label
+
 
 
 def main() -> None:
@@ -99,7 +123,7 @@ def main() -> None:
     if a.tiny:
         rows = rows[:120]
     # "source" names a whole dataset here, so grouping by it would put every row in one group.
-    splits = group_split(rows, keys=SPLIT_KEYS, ratios=(0.85, 0.15, 0.0))
+    splits = stratified_group_split(rows, keys=SPLIT_KEYS, dev_share=0.15)
     bad = leaks(rows, splits, keys=SPLIT_KEYS)
     if bad:
         raise SystemExit(f"group leak between splits: {bad[:5]}")
@@ -176,22 +200,18 @@ def main() -> None:
             enc = tok(r["text"], truncation=True, max_length=128, return_tensors="pt").to(model.device)
             logits.append(model(**enc).logits[0].float().cpu().tolist())
             ys.append(to_vec(r["labels"]))
-    temps, ths = calibrate(logits, ys) if dev else ([1.0] * len(LABELS), [0.5] * len(LABELS))
-    per_label = {}
-    for j, lab in enumerate(LABELS):
-        probs = [1 / (1 + math.exp(-row[j] / temps[j])) for row in logits]
-        tp = sum(p >= ths[j] and y[j] == 1 for p, y in zip(probs, ys, strict=True))
-        fp = sum(p >= ths[j] and y[j] == 0 for p, y in zip(probs, ys, strict=True))
-        fn = sum(p < ths[j] and y[j] == 1 for p, y in zip(probs, ys, strict=True))
-        per_label[lab] = {"dev_positives": int(sum(y[j] for y in ys)), "tp": tp, "fp": fp, "fn": fn}
+    temps, ths = calibrate(logits, ys)
+    summary, per_label = dev_report(logits, ys, temps, ths)
     (a.out / "adapter" / "labels.json").write_text(json.dumps(LABELS), encoding="utf-8")
     (a.out / "adapter" / "calibration.json").write_text(json.dumps({"temperature": dict(zip(LABELS, temps, strict=True)),
-                                                                    "threshold": dict(zip(LABELS, ths, strict=True))},
+                                                                    "threshold": dict(zip(LABELS, ths, strict=True)),
+                                                                    "tuned": [lab for lab in LABELS
+                                                                              if per_label[lab]["status"] == "tuned"]},
                                                                    indent=1), encoding="utf-8")
-    report = {"train_rows": len(train), "dev_rows": len(dev), "tiny": a.tiny, "per_label_dev": per_label,
+    report = {"train_rows": len(train), "dev_rows": len(dev), "tiny": a.tiny, **summary, "per_label_dev": per_label,
               "note": "dev split of synthetic data; not an accuracy claim"}
     (a.out / "metrics_dev.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
-    print(json.dumps({k: report[k] for k in ("train_rows", "dev_rows", "tiny")}))
+    print(json.dumps({k: v for k, v in report.items() if k != "per_label_dev"}))
 
 
 if __name__ == "__main__":

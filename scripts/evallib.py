@@ -109,11 +109,8 @@ def near_duplicate_clusters(texts: list[str], threshold: float = 0.8) -> list[in
     return [find(i) for i in range(len(texts))]
 
 
-def group_split(rows: list[dict], keys: Iterable[str] = ("template", "source", "person"),
-                ratios: tuple[float, float, float] = (0.8, 0.1, 0.1), salt: str = "urdustack-v1") -> list[str]:
-    """Assign 'train' / 'dev' / 'test' so that rows sharing any key value or a near-duplicate cluster
-    land in the same split."""
-    keys = list(keys)
+def _group_ids(rows: list[dict], keys: Iterable[str]) -> list[int]:
+    """Rows sharing any key value, or in one near-duplicate cluster, get the same group id."""
     n = len(rows)
     parent = list(range(n))
 
@@ -126,7 +123,7 @@ def group_split(rows: list[dict], keys: Iterable[str] = ("template", "source", "
     def union(i: int, j: int) -> None:
         parent[find(i)] = find(j)
 
-    for key in keys:
+    for key in list(keys):
         first: dict[str, int] = {}
         for i, r in enumerate(rows):
             v = r.get(key)
@@ -138,12 +135,63 @@ def group_split(rows: list[dict], keys: Iterable[str] = ("template", "source", "
                 first[v] = i
     for i, c in enumerate(near_duplicate_clusters([r["text"] for r in rows])):
         union(i, c)
+    return [find(i) for i in range(n)]
 
+
+def _unit_hash(salt: str, g: int) -> float:
+    return int(hashlib.sha256(f"{salt}:{g}".encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
+
+
+def group_split(rows: list[dict], keys: Iterable[str] = ("template", "source", "person"),
+                ratios: tuple[float, float, float] = (0.8, 0.1, 0.1), salt: str = "urdustack-v1") -> list[str]:
+    """Assign 'train' / 'dev' / 'test' so that rows sharing any key value or a near-duplicate cluster
+    land in the same split."""
     out = []
-    for i in range(n):
-        h = int(hashlib.sha256(f"{salt}:{find(i)}".encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
+    for g in _group_ids(rows, keys):
+        h = _unit_hash(salt, g)
         out.append("train" if h < ratios[0] else "dev" if h < ratios[0] + ratios[1] else "test")
     return out
+
+
+def stratified_group_split(rows: list[dict], keys: Iterable[str] = ("template", "person"), dev_share: float = 0.15,
+                           min_groups: int = 3, salt: str = "urdustack-v1") -> list[str]:
+    """'train' / 'dev' by whole groups, so that every label with at least `min_groups` groups gets dev examples.
+
+    Rarest labels are served first. A label's groups move to dev (smallest first, then a fixed hash order) until about `dev_share`
+    of its rows are in dev, always leaving at least two of its groups in train. Harmless groups (no labels) are
+    then filled up to the same share. Rows of one group never sit in two splits."""
+    gid = _group_ids(rows, keys)
+    members: dict[int, list[int]] = defaultdict(list)
+    for i, g in enumerate(gid):
+        members[g].append(i)
+    order = sorted(members, key=lambda g: _unit_hash(salt, g))
+    labels_of = {g: {lab for i in members[g] for lab in rows[i].get("labels", [])} for g in order}
+    in_dev: set[int] = set()
+
+    def rows_with(lab: str | None, groups) -> int:
+        if lab is None:
+            return sum(1 for g in groups for i in members[g] if not rows[i].get("labels"))
+        return sum(1 for g in groups for i in members[g] if lab in rows[i].get("labels", []))
+
+    all_labels = sorted({lab for ls in labels_of.values() for lab in ls})
+    by_rarity = sorted(all_labels, key=lambda lab: sum(lab in labels_of[g] for g in order))
+    for lab in by_rarity + [None]:
+        mine = [g for g in order if (lab in labels_of[g] if lab else not labels_of[g])]
+        if lab is not None and len(mine) < min_groups:
+            continue
+        target = dev_share * rows_with(lab, mine)
+        have = rows_with(lab, [g for g in mine if g in in_dev])
+        left_in_train = sorted((g for g in mine if g not in in_dev), key=lambda g: len(members[g]))
+        for g in list(left_in_train):  # small groups first, so a label does not overshoot its share
+            if have >= target or len(left_in_train) <= 2:
+                break
+            n_lab = rows_with(lab, [g])
+            if have and have + n_lab > 2 * target:
+                continue
+            in_dev.add(g)
+            left_in_train.remove(g)
+            have += n_lab
+    return ["dev" if g in in_dev else "train" for g in gid]
 
 
 def leaks(rows: list[dict], splits: list[str], keys: Iterable[str] = ("template", "source", "person")) -> list[str]:
