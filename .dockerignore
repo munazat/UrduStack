@@ -1,0 +1,25 @@
+# Keep the image small and free of secrets and history (audit X9).
+.git
+.github
+.env
+.env.*
+.venv
+venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+internal
+.agent
+data/raw
+data/feedback*.csv
+data/reports
+data/private
+data/locked
+docs
+notebooks
+tests
+legacy
+*.pptx
+*.pdf
