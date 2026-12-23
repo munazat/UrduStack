@@ -67,6 +67,21 @@ def export(out: Path) -> tuple[Path, Path]:
     (out / "temperature.txt").write_text(str(temperature), encoding="utf-8")
     return fp32, int8
 
+def largest_weights(path: Path, top: int = 4) -> list[str]:
+    """Biggest stored tensors with their type, to see what keeps the 8-bit file large."""
+    import onnx
+
+    m = onnx.load(str(path), load_external_data=False)
+    sizes = []
+    for t in m.graph.initializer:
+        n = 1
+        for d in t.dims:
+            n *= d
+        sizes.append((n * onnx.helper.tensor_dtype_to_np_dtype(t.data_type).itemsize, t.name, t.data_type))
+    sizes.sort(reverse=True)
+    return [f"{name} {onnx.TensorProto.DataType.Name(dt)} {b / 2**20:.0f} MB" for b, name, dt in sizes[:top]]
+
+
 
 def compare(out: Path) -> dict:
     from app.models.onnx_model import OnnxRiskModel
@@ -81,6 +96,7 @@ def compare(out: Path) -> dict:
     for name in ("risk_fp32", "risk_int8"):
         p = out / f"{name}.onnx"
         res["files_mb"][name] = round(p.stat().st_size / 2**20, 1)
+        res.setdefault("largest_weights", {})[name] = largest_weights(p)
         om = OnnxRiskModel(p, out / "tokenizer", temp)
         if om.load().value != "ready":
             res["models"][name] = {"error": om.error}
