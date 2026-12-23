@@ -1,13 +1,25 @@
-# Model card: multi-label safety model v1 (not trained yet)
+# Model card: multi-label safety model v1 (trained once, not in the product)
 
 - **Base:** FacebookAI/xlm-roberta-base @ e73636d, LoRA r=16 on query/value. 22 outputs, one per label (S01–S14, A01–A08).
-- **Training data:** `scripts/build_train_set.py` v1. 953 rows, all **synthetic**: templates plus 127 hand-written messages (329 harmless, incl. short texts,
-  numbers, real-looking notices, scam news, jokes). Rows within 0.8 5-gram Jaccard of any test case are dropped (4 dropped).
-  Real messages are added only with written permission (★M3).
-- **Splits:** grouped by template/source/person and near-duplicate clusters; no group in two splits.
-- **Calibration:** per-label temperature and threshold, chosen on the dev split only. The locked set is never read in training.
+- **Training data:** `scripts/build_train_set.py`. 1,176 rows, all **synthetic**: templates plus 352 hand-written messages
+  (`data/train/handwritten_v1.jsonl` 128, `handwritten_v2.jsonl` 224), 408 harmless (short texts, numbers, real-looking bank,
+  courier and OTP notices, scam news, jokes, idioms like "thakan se mar gaya"). Rows within 0.8 5-gram Jaccard of any test or
+  locked case are dropped (6 dropped). Real messages are added only with written permission (★M3).
+- **Splits:** whole groups (template, person, near-duplicate cluster); no group in two splits. Stratified so every label with
+  3+ groups has dev examples: 1,000 train / 176 dev. A06, A07, A02 have only 2 dev examples each.
+- **Calibration (dev only):** per-label temperature, then the threshold that catches most while flagging at most 2% of dev rows
+  without that label. Labels with fewer than 3 dev examples are **not tuned** (threshold 0.95) and listed as such in
+  `calibration.json`. The locked set is never read in training.
 - **Intended use:** one input to the rules-first policy. A label is shown only when its measured precision on real data is ≥ 0.80.
   Until then the model can only raise a weak signal to "Be careful", never decide "Danger" alone.
 - **Not for:** judging people, politics or religion, automatic blocking, reporting to anyone.
-- **Known limits:** synthetic data only; Urdu script under-represented; no voice data. Scores here are not accuracy claims.
-- **Status:** CPU smoke test passed (tiny model, 4 steps). Full training needs the Colab notebook `notebooks/train_multilabel_colab.ipynb` (★M5).
+- **Known limits:** synthetic data only; Urdu script under-represented; no voice data. Dev scores are not accuracy claims.
+
+## Runs
+
+| Run | Data | Result on dev | Decision |
+|---|---|---|---|
+| run2 (2026-12-24, Colab T4) | 953 rows, random group split, 124 dev | Good on S01, S08, S03, S12; many false alarms (S05 50, S02 15, S14 13, S04 11, S09 10 on 124 dev rows); 8 labels had no dev example | **Not used.** Causes: thresholds tuned on 0–2 examples, too few A-label rows |
+| run3 | 1,176 rows, stratified split, 2% false-alarm cap | waiting for the Colab run (★M5) | |
+
+Details and commands: `docs/RESULTS.md`.
