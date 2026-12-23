@@ -11,7 +11,6 @@ Outputs:
 """
 
 import argparse
-import os
 from pathlib import Path
 
 import numpy as np
@@ -71,7 +70,7 @@ def parse_args():
     )
     parser.add_argument(
         "--model_name",
-        default="xlm-roberta-base",
+        default="FacebookAI/xlm-roberta-base",
         help="Pretrained encoder to fine-tune.",
     )
     parser.add_argument(

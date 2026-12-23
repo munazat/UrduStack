@@ -11,7 +11,6 @@ Requires: trained model in models/risk_lora/ and models/temperature.txt
 import csv
 import os
 import sys
-import time
 from pathlib import Path
 
 from sklearn.metrics import (
@@ -200,7 +199,7 @@ def main():
     accuracy = accuracy_score(y_true, y_pred)
 
     print(f"\n  Accuracy (all classes):  {accuracy:.4f}")
-    print(f"  Toxic/Scam class:")
+    print("  Toxic/Scam class:")
     print(f"    Precision:             {precision:.4f}")
     print(f"    Recall:                {recall:.4f}")
     print(f"    F1:                    {f1:.4f}")
@@ -208,7 +207,7 @@ def main():
     macro_p, macro_r, macro_f1, _ = precision_recall_fscore_support(
         y_true, y_pred, average="macro"
     )
-    print(f"\n  Macro avg:")
+    print("\n  Macro avg:")
     print(f"    Precision:             {macro_p:.4f}")
     print(f"    Recall:                {macro_r:.4f}")
     print(f"    F1:                    {macro_f1:.4f}")

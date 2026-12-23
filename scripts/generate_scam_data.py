@@ -12,7 +12,6 @@ Output: data/raw/synthetic_scam.csv with columns: text, label (1=scam)
 """
 
 import argparse
-import csv
 import random
 from pathlib import Path
 
