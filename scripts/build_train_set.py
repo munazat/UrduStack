@@ -2,7 +2,8 @@
 
     uv run python scripts/build_train_set.py [--out data/private/train_v1.jsonl] [--per-template 40]
 
-Rows: {text, labels: [A4 codes], origin, template, source}. All rows made here are `synthetic`.
+Rows: {text, labels: [A4 codes], origin, template, source}. All rows made here are `synthetic`:
+template rows from this file, plus hand-written messages in data/train/handwritten_*.jsonl.
 Real rows (★M3) are added later from data/private/real_*.jsonl with origin `real`, only with written permission.
 
 Balance (4.3): about half the rows are harmless, including short texts, single words, numbers, real-looking
@@ -178,6 +179,18 @@ def main() -> None:
     ap.add_argument("--per-template", type=int, default=40)
     a = ap.parse_args()
     rows, dropped = build(a.per_template)
+    shingles, exact = dev_shingles()
+    for p in sorted((ROOT / "data" / "train").glob("handwritten_*.jsonl")):  # synthetic, written by hand
+        for k, line in enumerate(p.read_text(encoding="utf-8").splitlines()):
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            sh = _shingles(r["text"])
+            if _norm(r["text"]) in exact or any(sh and len(sh & d) / max(1, len(sh | d)) >= 0.8 for d in shingles):
+                dropped += 1
+                continue
+            rows.append({"text": r["text"], "labels": r["labels"], "origin": "synthetic",
+                         "template": f"{p.stem}-{k:03d}", "source": p.stem})
     for p in sorted((ROOT / "data" / "private").glob("real_*.jsonl")):
         rows += [json.loads(x) | {"origin": "real"} for x in p.read_text(encoding="utf-8").splitlines() if x.strip()]
     a.out.parent.mkdir(parents=True, exist_ok=True)

@@ -1,7 +1,7 @@
 # Model card: multi-label safety model v1 (not trained yet)
 
 - **Base:** FacebookAI/xlm-roberta-base @ e73636d, LoRA r=16 on query/value. 22 outputs, one per label (S01–S14, A01–A08).
-- **Training data:** `scripts/build_train_set.py` v1. 826 rows, all **synthetic** (279 harmless, incl. short texts,
+- **Training data:** `scripts/build_train_set.py` v1. 953 rows, all **synthetic**: templates plus 127 hand-written messages (329 harmless, incl. short texts,
   numbers, real-looking notices, scam news, jokes). Rows within 0.8 5-gram Jaccard of any test case are dropped (4 dropped).
   Real messages are added only with written permission (★M3).
 - **Splits:** grouped by template/source/person and near-duplicate clusters; no group in two splits.
