@@ -54,7 +54,10 @@ def export(out: Path) -> tuple[Path, Path]:
     ids = torch.tensor([[0, 100, 200, 2]], dtype=torch.long)
     mask = torch.ones_like(ids)
     torch.onnx.export(merged, (ids, mask), str(fp32), input_names=["input_ids", "attention_mask"],
-                      output_names=["logits"], opset_version=17, dynamo=False, do_constant_folding=False,
+                      output_names=["logits"], opset_version=17, dynamo=False,
+                      # Folding turns transpose(weight) into a plain weight; without it the 8-bit pass skips every
+                      # encoder matrix (measured: the int8 file stayed 509 MB and no faster).
+                      do_constant_folding=True,
                       dynamic_axes={"input_ids": {0: "batch", 1: "seq"}, "attention_mask": {0: "batch", 1: "seq"},
                                     "logits": {0: "batch"}})
     del merged
@@ -82,6 +85,15 @@ def largest_weights(path: Path, top: int = 4) -> list[str]:
     return [f"{name} {onnx.TensorProto.DataType.Name(dt)} {b / 2**20:.0f} MB" for b, name, dt in sizes[:top]]
 
 
+def float_matrices(path: Path) -> int:
+    """2-D float weights of 64x64 or more. In the 8-bit file this should be 0."""
+    import onnx
+
+    m = onnx.load(str(path), load_external_data=False)
+    return sum(1 for t in m.graph.initializer
+               if t.data_type == onnx.TensorProto.FLOAT and len(t.dims) == 2 and t.dims[0] * t.dims[1] >= 4096)
+
+
 
 def compare(out: Path) -> dict:
     from app.models.onnx_model import OnnxRiskModel
@@ -97,6 +109,7 @@ def compare(out: Path) -> dict:
         p = out / f"{name}.onnx"
         res["files_mb"][name] = round(p.stat().st_size / 2**20, 1)
         res.setdefault("largest_weights", {})[name] = largest_weights(p)
+        res.setdefault("float_matrices", {})[name] = float_matrices(p)
         om = OnnxRiskModel(p, out / "tokenizer", temp)
         if om.load().value != "ready":
             res["models"][name] = {"error": om.error}
