@@ -1,20 +1,9 @@
----
-title: UrduStack Playground
-emoji: "🇵🇰"
-colorFrom: green
-colorTo: teal
-sdk: gradio
-sdk_version: 5.1.0
-app_file: playground.py
-license: mit
----
-
 # UrduStack
 
 **Scam and abuse detection for code-switched Pakistani text: Roman Urdu, Urdu script and English, often in the same message.**
 
-UrduStack scores a message for scam or toxic content, shows which phrases drove the score, maps it to a threat
-type (fake job posting, phishing or harassment) and returns specific advice. It is self-hostable: a 4.5 MB LoRA
+UrduStack checks a message for scam, threat and abuse signs, explains in plain words what the message asks for,
+and says what to do next — in English, Roman Urdu or Urdu. It is self-hostable: a 4.5 MB LoRA
 adapter on the open `xlm-roberta-base` model, with no third-party API calls.
 
 Built for the Bano Qabil × Alibaba Cloud AI Hackathon 2026 (Urdu & Regional Tech track).
@@ -55,34 +44,36 @@ j o b  a v a i l a b l e,  s e n d  p r o c e s s i n g  f e e
 English keyword filters don't know Roman Urdu vocabulary, and a single zero or space defeats them. Most Urdu NLP
 models expect Urdu script. UrduStack is built for the mixed case.
 
+> **Status (December 2026): being rebuilt after an audit.** The detection now uses written signals (what a message
+> asks for) first, and gives one of four results: *Danger signs found*, *Be careful*, *No known danger signs found*
+> (this never means "safe") or *We could not check this*. The numbers in [Results](#results) are from the hackathon
+> version and will be replaced by a new, independent evaluation. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
 ## How it works
 
 ```mermaid
 flowchart LR
-    V[Voice note] -->|Whisper base, language=ur| T
-    I[Text message] --> T[Original text]
-    T --> M[Trained model<br/>XLM-RoBERTa + LoRA]
-    T --> R[Rule layer<br/>leetspeak, spacing, typo<br/>and fuzzy matching]
-    M --> X[Final score =<br/>max of the two]
-    R --> X
-    X --> O[Risk level, score,<br/>top contributing phrases]
-    O --> C[Threat type + advice<br/>mapped from flagged phrases]
-    T -.-> N[Normalize to Urdu script] -.-> E[Named entities]
+    I[Message] --> L0[Intake<br/>empty, too short, too long,<br/>unsupported language]
+    L0 -->|cannot check| X[We could not check this]
+    L0 --> L1[Clean copy<br/>zero-width, look-alike letters,<br/>leetspeak, spaced letters, Urdu forms]
+    L1 --> L2[Signals<br/>asks for OTP/PIN, money first,<br/>claims to be a bank, threat, blackmail]
+    I --> L3[Trained model<br/>XLM-RoBERTa + LoRA,<br/>overlapping windows]
+    L2 --> P[Policy v0]
+    L3 --> P
+    P --> R[One of four results<br/>+ why + what to do now]
 ```
 
-- **Two independent detectors.** The trained model reads the original text (XLM-RoBERTa's pretraining already
-  covers romanized Urdu). The rule layer undoes leetspeak, character spacing and known misspellings, then matches
-  12 scam phrases and 22 abusive or scam words. The final score is the higher of the two, so either can raise the
-  alarm.
-- **Explanations.** Each word's contribution is measured by removing it and re-scoring; the top five are returned,
-  merged with any phrases the rules matched.
-- **Risk levels.** `high` ≥ 0.7, `medium` ≥ 0.4, otherwise `low`. The model's probability is temperature-calibrated
-  (T = 1.41).
-- **Context (dotted lines).** Normalization to Urdu script and named-entity extraction are shown alongside the
-  verdict. They do not affect the score or the advice.
-
-All three interfaces (website, Gradio playground, WhatsApp bot) use the same scoring code, so they always return
-the same verdict.
+- **Signals decide.** Signal word lists live in [`data/rules/signals.json`](data/rules/signals.json), in Urdu script,
+  Roman Urdu and English. A signal describes what the message *asks for*, and a warning such as
+  `OTP kisi ko mat dein` ("give the OTP to nobody") does not count as a request.
+- **The model only helps.** Today's model gives high scores to many harmless messages (for example any Urdu-script
+  text, or the word `salary`), so on its own it never flags a message. It can raise a weak signal to *Be careful*.
+  See [docs/RESULTS.md](docs/RESULTS.md).
+- **Explanations** are fixed, human-written sentences per signal in three languages
+  ([`data/rules/explanations.json`](data/rules/explanations.json)), with the user's own words highlighted.
+  They are drafts until a native reviewer approves them.
+- **Without the model** the system can still report signals it found, but it never says *No known danger signs found*.
+- **Links are never opened** by the server. They are compared with a list of official domains as text.
 
 ## Results
 
@@ -142,91 +133,64 @@ Phrases written after training, scored by the model alone. Source:
 
 | Feature | Status |
 |---|---|
-| Risk scoring (model + rules) | Core feature. Measured above |
-| Phrase-level explanation | Working. Removes each word and re-scores the message |
-| Threat type and advice | Working for 3 types: fake job posting, phishing, harassment. Mapped from flagged phrases, not predicted by the model |
-| Code-switch normalization | 481-word dictionary → character-trigram retrieval over 597 phrases → phonetic fallback. Display only. English words are currently transliterated too |
-| Named entities | `Davlan/xlm-roberta-base-wikiann-ner` on the normalized text. Informational only; quality is uneven |
-| Speech input | Whisper `base` with `language="ur"`; the transcript goes through the same pipeline. On 50 Urdu test clips from Google FLEURS (`ur_pk`): word error rate 55.1%, character error rate 23.1% (punctuation ignored) |
-| Plain-language explanation | Experimental. 19-word simplification lexicon; currently produces poor output (see limitations) |
-| Feedback | `/feedback` logs corrections to `data/feedback.csv`; `scripts/consume_feedback.py` turns them into a retraining CSV |
+| Check (`/v1/check`) | Core. Signals for fake job fees, OTP/PIN requests, bank/wallet impersonation, prizes and fake aid, wrong-transfer, investment, parcel fees, account-code theft, threats, blackmail, insults |
+| Trained model | Loaded, but only used as a helper (see above). Retraining is planned |
+| Explanations and advice | English, Roman Urdu, Urdu (drafts, need native review) |
+| Feedback (`/v1/feedback`) | Goes to a quarantine file only. Text is saved only with a separate consent tick, numbers are hidden, deleted after 90 days. Never used for training automatically |
+| Normalization (`/v1/normalize`) | Beta. Known errors: English words are transliterated, some words are wrong |
+| Speech (`/v1/transcribe`) | Beta. Checks file type and size first. Whisper `base`: 55.1% word error rate on 50 FLEURS Urdu clips |
+| Removed from the product | Gradio playground, job demo, PDF export, WhatsApp bot, simplifier (see [legacy/README.md](legacy/README.md)) |
 
 ## Getting started
 
-### Live demo in Colab
-
-Open [`notebooks/launch_demo.ipynb`](notebooks/launch_demo.ipynb) in Google Colab, select a T4 GPU runtime and run
-all cells. The trained adapter is already in the repo; the base model, NER model and Whisper download on first use.
-The last cell prints a public Gradio link (valid for 72 hours).
-
-### Run the API locally
+Needs [uv](https://docs.astral.sh/uv/). Python 3.11 is installed by uv.
 
 ```bash
-pip install -r requirements.txt
-uvicorn app.main:app --reload
+uv sync --group ml                       # runtime + model + test tools (exact versions from uv.lock)
+uv run uvicorn app.main:app --port 8000  # website at http://127.0.0.1:8000/
 ```
 
-Interactive docs at http://127.0.0.1:8000/docs, website at http://127.0.0.1:8000/.
+The model (≈1.1 GB base download on first start) loads in the background; `/health/ready` says when it is ready.
+To start without the model: `URDUSTACK_MODEL=off uv run uvicorn app.main:app`.
+In production (`URDUSTACK_ENV=production`) the server refuses to start without the model, and `/docs` is hidden.
 
-If PyTorch or Transformers are not installed, the API still starts and scores with the rule layer only.
-
-### Run the Gradio playground
-
-```bash
-python playground.py
-```
-
-Three tabs: Text Analysis, Speech Analysis, and a Comparison against a naive English-keyword baseline.
-Set `SHARE=1` for a public link.
-
-### Run with Docker
+### Docker
 
 ```bash
 docker build -t urdustack .
-docker run -p 7860:7860 urdustack
+docker run -p 8000:8000 urdustack
 ```
-
-Serves the API and website at `/` and the playground at `/playground`.
-
-### Run the WhatsApp bot (Twilio sandbox)
-
-```bash
-python whatsapp_bot.py   # port 5000; expose with ngrok and set the Twilio webhook to /whatsapp/webhook
-```
-
-The bot runs the scorer in-process. Twilio request-signature validation is not implemented yet.
 
 ### Configuration
 
 | Variable | Purpose | Default |
 |---|---|---|
-| `RISK_MODEL_PATH` | LoRA adapter directory | `models/risk_lora` |
-| `RISK_TEMPERATURE_PATH` | Calibration temperature file | `models/temperature.txt` |
-| `CORS_ALLOW_ORIGINS` | Comma-separated allowed origins | `*` |
-| `SHARE` | Public Gradio link for the playground | off |
-| `TWILIO_FROM` | WhatsApp sender for the bot | Twilio sandbox number |
-| `URDUSTACK_API_URL` | API base URL used by the HTTP test scripts | `http://localhost:8000` |
+| `URDUSTACK_ENV` | `development` or `production` | `development` |
+| `URDUSTACK_MODEL` | `on` or `off` (not allowed in production) | `on` |
+| `RISK_MODEL_PATH` | LoRA adapter folder | `models/risk_lora` |
+| `URDUSTACK_MAX_CHARS` | Longest text for `/v1/check` | `5000` |
+| `URDUSTACK_RATE_PER_MIN` | Requests per minute per IP on `/v1` | `30` |
+| `URDUSTACK_PRIVATE_DIR` | Where quarantined feedback is written (never in git) | `data/private` |
+| `CORS_ALLOW_ORIGINS` | Comma-separated allowed origins | none |
 
 ## API reference
 
 | Method | Endpoint | Input | Output |
 |---|---|---|---|
-| GET | `/health` | — | `{status, models_loaded}` (models load on first use) |
-| POST | `/normalize` | `{text}` | `{normalized, confidence, segments}` |
-| POST | `/risk-score` | `{text}` | `{score, confidence, risk_level, flagged_phrases, threat_categories, primary_category, explanation, debug_scores}` |
-| POST | `/transcribe` | audio file | `{text, confidence}` (confidence is not yet computed and is always 0) |
-| POST | `/ner` | `{text}` | `{entities}` |
-| POST | `/simplify` | `{text}` | `{simplified, changes, complexity_ratio}` |
-| POST | `/analyze` | `{text}` | Full pipeline: normalized text, risk score and level, flagged phrases, threat type, entities, explanation, recommendation, debug scores |
-| POST | `/feedback` | `{text, score, confidence, correct_label, comment?}` | `{status}` |
+| GET | `/health/live` | — | process is running |
+| GET | `/health/ready` | — | 200 when the model is loaded, 503 otherwise, with model state |
+| POST | `/v1/check` | `{text, lang: en\|roman\|ur}` | `{result, title, labels, why, what_to_do, note?, self_checks?, already_paid?, check_id, versions}` |
+| POST | `/v1/feedback` | `{check_id, shown_result, verdict, consent_to_store_text, text?}` | `{status}` |
+| POST | `/v1/normalize` | `{text}` | beta |
+| POST | `/v1/transcribe` | audio file (WAV, MP3, M4A, OGG, FLAC; 10 MB) | beta |
+
+`result` is one of `danger`, `careful`, `nothing`, `cannot`. No scores are returned. Errors always look like
+`{code, message, request_id, field}`. Text longer than 5,000 characters gets `413`.
 
 ```bash
-curl -X POST http://127.0.0.1:8000/risk-score \
-  -H "Content-Type: application/json" \
-  -d '{"text": "job hai bhai 50000 per week fee bhejo"}'
+curl -X POST http://127.0.0.1:8000/v1/check -H "Content-Type: application/json" \
+  -d '{"text": "aap ka HBL account band ho gaya hai OTP bata dein", "lang": "roman"}'
 ```
-
-`debug_scores` reports the model score, the rule score and which one set the final score.
 
 ## Model and data
 
@@ -258,50 +222,30 @@ Training script: [`scripts/train_risk_model.py`](scripts/train_risk_model.py); f
 ```
 UrduStack/
 ├── app/
-│   ├── main.py                 FastAPI app, CORS, website at /
-│   ├── api/endpoints.py        8 API routes
-│   ├── models/
-│   │   ├── model_manager.py    Loads models on first use; analyze_text() pipeline; advice
-│   │   ├── risk_model.py       LoRA scorer, max-of-two combination, word contributions
-│   │   └── ner_model.py        Named-entity extraction
-│   └── utils/
-│       ├── risk.py             Rule layer and threat categories
-│       ├── normalization.py    Roman Urdu → Urdu script cascade
-│       ├── roman_urdu_map.py   481-word dictionary
-│       ├── rag_normalize.py    Character-trigram retrieval (FAISS)
-│       ├── transliterate.py    Phonetic fallback
-│       ├── simplify.py         Simplification lexicon
-│       ├── transcription.py    Whisper speech-to-text
-│       └── pdf_report.py       PDF export of an analysis
-├── models/risk_lora/           Trained LoRA adapter + tokenizer
-├── models/temperature.txt      Calibration temperature
-├── data/processed/             Retrieval phrase pairs
-├── scripts/                    Training, synthetic data, frequency map, feedback consumer
-├── notebooks/                  Colab training, evaluation and demo launcher
-├── tests/                      Unit tests, evaluation and adversarial scripts, committed results
-├── static/index.html           Website
-├── playground.py               Gradio playground
-├── whatsapp_bot.py             WhatsApp bot (Flask + Twilio)
-├── app.py                      Docker / Spaces entrypoint
-└── docs/                       Technical report, presentation, diagrams, screenshots
+│   ├── main.py              API app, security headers, rate limit, website
+│   ├── config.py            All settings and absolute paths, pinned model revisions
+│   ├── api/endpoints.py     /health, /v1 routes
+│   ├── engine/              clean.py (L1), signals.py (L2, links), check.py (intake, policy, explanations)
+│   ├── models/              risk_model.py (trained model), model_manager.py (loading, state), ner_model.py
+│   └── utils/               normalization, transliteration, retrieval, transcription (beta), old rule layer
+├── data/rules/              signals, official domains, common words, explanations, contacts
+├── models/risk_lora/        Trained LoRA adapter + tokenizer
+├── scripts/                 training, data, baseline and speed probes, secret scan
+├── tests/                   pytest suites; tests/data has the starter cases and sample sets
+├── static/                  Check page
+├── legacy/                  Old demos, not part of the product
+└── docs/                    Results log, report, diagrams
 ```
 
 ## Testing
 
 ```bash
-pip install pytest
-pytest tests/test_unit.py -v          # 46 unit tests
-python tests/test_adversarial_ci.py   # rule-layer regression suite
+uv run pytest -q -m "not model"   # fast suite, no model needed (CI runs this)
+uv run pytest -q -m model         # same cases with the real trained model
+uv run python scripts/baseline_probe.py   # record what the model says, saved under results/baseline/
 ```
 
-GitHub Actions runs both on every push, without the ML dependencies.
-
-Evaluating the trained model (needs PyTorch, Transformers, PEFT):
-
-```bash
-python tests/run_evaluation.py            # 107-message evaluation set
-python tests/run_adversarial_colab.py     # 12 adversarial cases
-```
+Every measurement is logged in [docs/RESULTS.md](docs/RESULTS.md) with date, code version, hardware and command.
 
 ## Known limitations
 
@@ -315,17 +259,14 @@ python tests/run_adversarial_colab.py     # 12 adversarial cases
 - Not yet evaluated on Urdu-script text.
 
 **Output**
-- Advice and explanations are in English.
-- The "plain language" Urdu explanation is produced by transliterating the English explanation and is not readable.
-- The confidence shown is the model's confidence even when the rule layer set the final score.
+- Urdu and Roman Urdu texts are drafts until reviewed by a native reader.
 - Normalization transliterates English words (English-word detection does not trigger), and its "confidence" is the
   share of words changed, not accuracy.
 - Entity character offsets can be wrong when a dictionary entry expands to two words.
 
 **System**
-- No input-length limit; explanation re-scores the message once per word, so long inputs are slow.
-- The WhatsApp bot does not validate Twilio signatures and is not deployed as an always-on service.
-- `scripts/consume_feedback.py --merge_into` keeps the existing label when a corrected text is already in the training set.
+- The trained model gives high scores to many harmless messages, including most Urdu-script text, so it is only a helper for now.
+- Signal word lists are hand-written and will miss new wordings. They are tested on small team-written sets only.
 - Speech-to-text uses the small Whisper `base` model: 55.1% word error rate on 50 FLEURS Urdu clips. FLEURS is clean read speech, so noisy voice notes may do worse. A larger or Urdu-tuned Whisper model is the planned upgrade.
 - No measured latency or comparison against an LLM yet.
 

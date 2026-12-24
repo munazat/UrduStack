@@ -1,0 +1,86 @@
+{
+ "version": "2026.12.23-1",
+ "note": "Official domains. A link that names one of these brands but is not on this list is a look-alike. Never fetch links.",
+ "brands": {
+  "hbl": [
+   "hbl.com"
+  ],
+  "ubl": [
+   "ubldigital.com",
+   "ubl.com.pk"
+  ],
+  "mcb": [
+   "mcb.com.pk"
+  ],
+  "meezan": [
+   "meezanbank.com"
+  ],
+  "alfalah": [
+   "bankalfalah.com"
+  ],
+  "jazzcash": [
+   "jazzcash.com.pk"
+  ],
+  "easypaisa": [
+   "easypaisa.com.pk"
+  ],
+  "sadapay": [
+   "sadapay.pk"
+  ],
+  "nayapay": [
+   "nayapay.com"
+  ],
+  "bisp": [
+   "bisp.gov.pk"
+  ],
+  "nadra": [
+   "nadra.gov.pk"
+  ],
+  "fbr": [
+   "fbr.gov.pk"
+  ],
+  "pta": [
+   "pta.gov.pk"
+  ],
+  "pakpost": [
+   "pakpost.gov.pk"
+  ],
+  "tcs": [
+   "tcsexpress.com",
+   "tcs.com.pk"
+  ],
+  "leopards": [
+   "leopardscourier.com"
+  ],
+  "sbp": [
+   "sbp.org.pk"
+  ],
+  "whatsapp": [
+   "whatsapp.com"
+  ],
+  "jazz": [
+   "jazz.com.pk"
+  ],
+  "telenor": [
+   "telenor.com.pk"
+  ],
+  "zong": [
+   "zong.com.pk"
+  ],
+  "ufone": [
+   "ufone.com"
+  ]
+ },
+ "shorteners": [
+  "bit.ly",
+  "tinyurl.com",
+  "t.co",
+  "goo.gl",
+  "is.gd",
+  "cutt.ly",
+  "rb.gy",
+  "shorturl.at",
+  "ow.ly",
+  "tiny.cc"
+ ]
+}

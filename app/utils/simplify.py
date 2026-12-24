@@ -1,9 +1,18 @@
+"""Simpler-word suggestions for Urdu text (Phase 3.14-3.16).
+
+Suggestions only: the user's text is never changed here. Each suggestion has exact code point positions.
+Whole words only (word borders from the language engine tokenizer). Names, numbers, links and English
+words are never touched. Every pair is marked `needs_review` until two native speakers approve it (★M4).
+"""
+
 from __future__ import annotations
 
 import re
-from typing import Dict, List, Tuple
 
-COMPLEX_TO_SIMPLE: Dict[str, str] = {
+from app.engine.language import normalize, tokenize
+
+# Reviewed status per pair. "held" pairs change the meaning (audit B4) and are never suggested.
+COMPLEX_TO_SIMPLE: dict[str, str] = {
     "ضروری": "اہم",
     "معلومات": "خبر",
     "تعلیم": "پڑھائی",
@@ -12,102 +21,73 @@ COMPLEX_TO_SIMPLE: Dict[str, str] = {
     "انتظامیہ": "انتظام",
     "ترقی": "بہتری",
     "مناسب": "ٹھیک",
-    "ضرورت": "لوڑ",
     "محنت": "مشقت",
     "تجارت": "کاروبار",
-    "صنعت": "کارخانہ",
     "مواصلات": "رابطہ",
     "اقتصادیات": "معاشیات",
     "معاشرہ": "سماج",
     "زراعت": "کھیتی",
-    "آزادی": "چھوٹ",
     "خوشحالی": "خوشی",
-    "ذمہ داری": "فریضہ",
 }
+HELD: dict[str, str] = {  # changed meaning in the audit; kept here only so a reviewer can see them
+    "آزادی": "چھوٹ",  # "happy independence" became "happy discount"
+    "ضرورت": "لوڑ",  # Punjabi word, not Urdu
+    "صنعت": "کارخانہ",  # industry is not one factory
+    "ذمہ داری": "فریضہ",  # duty in a religious sense
+}
+REVIEW_STATUS = "needs_review"
 
 
 def _is_urdu_script(text: str) -> bool:
-    return bool(re.search(r"[\u0600-\u06FF]", text))
+    return bool(re.search(r"[؀-ۿ]", text))
 
 
-def _maybe_normalize(text: str) -> str:
-    """Convert Roman Urdu to Urdu script so simplify can work on both."""
-    if _is_urdu_script(text):
-        return text
-    try:
-        from app.utils.normalization import normalize_text
-
-        return normalize_text(text)
-    except ImportError:
-        return text
-
-
-def simplify(text: str) -> Tuple[str, List[Dict[str, str]]]:
-    """Simplify complex Urdu words in text.
-
-    Works on both Urdu-script and Roman Urdu input (Roman Urdu is
-    normalized first). Multi-word phrases are matched before single words.
-
-    Returns:
-        (simplified_text, list_of_changes)
-        Each change dict has: original, simplified
-    """
+def suggestions(text: str) -> list[dict]:
+    """Simpler-word suggestions with positions in `text`. Roman Urdu is read through transliteration."""
     if not text or not text.strip():
+        return []
+    res = normalize(text)
+    out: list[dict] = []
+    pieces = [p for p in res.pieces if p.kind == "word"]
+    i = 0
+    while i < len(pieces):
+        p = pieces[i]
+        if p.lang in ("name", "brand", "en"):
+            i += 1
+            continue
+        two = None
+        if i + 1 < len(pieces):
+            two = f"{p.out} {pieces[i + 1].out}"
+        if two and two in COMPLEX_TO_SIMPLE:
+            out.append({"start": p.start, "end": pieces[i + 1].end, "original": text[p.start:pieces[i + 1].end],
+                        "suggestion": COMPLEX_TO_SIMPLE[two], "status": REVIEW_STATUS})
+            i += 2
+            continue
+        if p.out in COMPLEX_TO_SIMPLE:
+            out.append({"start": p.start, "end": p.end, "original": p.text, "suggestion": COMPLEX_TO_SIMPLE[p.out],
+                        "status": REVIEW_STATUS})
+        i += 1
+    return out
+
+
+def simplify(text: str) -> tuple[str, list[dict[str, str]]]:
+    """Old interface. Returns the text unchanged and the suggestions (original, simplified, positions)."""
+    if not text:
         return text, []
-
-    working = _maybe_normalize(text)
-    if not _is_urdu_script(working):
-        return text, []
-
-    changes: List[Dict[str, str]] = []
-
-    multi_word = sorted(
-        [(k, v) for k, v in COMPLEX_TO_SIMPLE.items() if " " in k],
-        key=lambda x: -len(x[0]),
-    )
-    for phrase, replacement in multi_word:
-        if phrase in working:
-            working = working.replace(phrase, replacement)
-            changes.append({"original": phrase, "simplified": replacement})
-
-    tokens = working.split()
-    simplified_tokens: List[str] = []
-
-    for token in tokens:
-        stripped = token.strip(".,!?؛،")
-        lower = stripped.lower() if stripped else ""
-
-        if lower in COMPLEX_TO_SIMPLE:
-            replacement = COMPLEX_TO_SIMPLE[lower]
-            idx = token.find(stripped) if stripped else 0
-            leading = token[:idx]
-            trailing = token[idx + len(stripped):]
-            simplified_tokens.append(f"{leading}{replacement}{trailing}")
-            changes.append({"original": stripped, "simplified": replacement})
-        else:
-            simplified_tokens.append(token)
-
-    return " ".join(simplified_tokens), changes
+    sugg = suggestions(text)
+    return text, [{"original": s["original"], "simplified": s["suggestion"], "start": s["start"], "end": s["end"],
+                   "status": s["status"]} for s in sugg]
 
 
-def get_vocabulary_level(text: str) -> Dict[str, int | float]:
-    """Estimate vocabulary complexity of Urdu text.
-
-    Returns:
-        total_words: total word count
-        complex_words: number of complex words found
-        complexity_ratio: fraction of complex words (0-1)
-    """
-    working = _maybe_normalize(text) if text else ""
-    if not working or not _is_urdu_script(working):
+def get_vocabulary_level(text: str) -> dict[str, int | float]:
+    """Share of words that have a simpler suggestion. A rough reading-level hint, not a grade."""
+    if not text:
         return {"total_words": 0, "complex_words": 0, "complexity_ratio": 0.0}
+    words = [t for t in tokenize(text) if t.kind == "word"]
+    if not words:
+        return {"total_words": 0, "complex_words": 0, "complexity_ratio": 0.0}
+    n = len(suggestions(text))
+    return {"total_words": len(words), "complex_words": n, "complexity_ratio": round(n / len(words), 3)}
 
-    tokens = working.split()
-    complex_count = sum(
-        1 for t in tokens if t.strip(".,!?؛،").lower() in COMPLEX_TO_SIMPLE
-    )
-    return {
-        "total_words": len(tokens),
-        "complex_words": complex_count,
-        "complexity_ratio": round(complex_count / max(len(tokens), 1), 3),
-    }
+
+__all__ = ["COMPLEX_TO_SIMPLE", "HELD", "get_vocabulary_level", "simplify", "suggestions"]

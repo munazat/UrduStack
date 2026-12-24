@@ -1,0 +1,19 @@
+{
+ "last_checked": "2026-12-22",
+ "checked_by": "audit (MASTER_PLAN S7); agent did not re-check the source",
+ "needs_recheck_before_launch": true,
+ "contacts": [
+  {
+   "name": "NCCIA (National Cyber Crime Investigation Agency) helpline",
+   "phone": "1799",
+   "use": "cybercrime, online fraud, blackmail",
+   "source": "https://pid.gov.pk/site/press_detail/29307"
+  },
+  {
+   "name": "Police emergency",
+   "phone": "15",
+   "use": "immediate danger"
+  }
+ ],
+ "replaces": "FIA Cyber Crime (nr3c.gov.pk) — moved to NCCIA in 2025"
+}

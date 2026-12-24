@@ -1,16 +1,15 @@
 import json
 import re
-from pathlib import Path
-from typing import Dict, List, Tuple
 
-from app.utils.roman_urdu_map import ROMAN_TO_URDU
+from app.config import get_settings
 from app.utils.rag_normalize import suggest_translation
+from app.utils.roman_urdu_map import ROMAN_TO_URDU
 from app.utils.transliterate import transliterate
 
-_FREQ_MAP_PATH = Path("data/processed/roman_urdu_freq.json")
+_FREQ_MAP_PATH = get_settings().freq_map_path
 
 
-def _load_frequency_map() -> Dict[str, str]:
+def _load_frequency_map() -> dict[str, str]:
     if _FREQ_MAP_PATH.exists():
         with _FREQ_MAP_PATH.open("r", encoding="utf-8") as f:
             return json.load(f)
@@ -90,11 +89,11 @@ def normalize_text(text: str) -> str:
     return " ".join(_normalize_token(t) for t in text.split())
 
 
-def normalize_with_segments(text: str) -> Tuple[str, float, List[Dict]]:
+def normalize_with_segments(text: str) -> tuple[str, float, list[dict]]:
     text = collapse_spaced_text(text)
     tokens = text.split()
-    segments: List[Dict] = []
-    normalized_tokens: List[str] = []
+    segments: list[dict] = []
+    normalized_tokens: list[str] = []
     matched = 0
     for token in tokens:
         script = detect_script(token)

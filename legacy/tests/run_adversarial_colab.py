@@ -38,7 +38,6 @@ THRESHOLD = 0.4
 
 
 def main():
-    import os
     repo_root = Path(__file__).resolve().parent.parent
     adapter_path = repo_root / "models" / "risk_lora" / "adapter_config.json"
     if not adapter_path.exists():

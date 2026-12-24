@@ -6,23 +6,41 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
-  test-heuristic:
-    name: Heuristic tests (unit + adversarial)
+  fast:
+    name: Lint and fast tests (no model)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v5
         with:
           python-version: "3.11"
+      - name: Install from lock
+        run: uv sync --locked
+      - name: Secret scan (pattern)
+        run: uv run python scripts/secret_scan.py
+      - name: Ruff (real errors, blocking)
+        run: uv run ruff check --select F,E9 app tests scripts
+      - name: Ruff (style)
+        run: uv run ruff check app tests scripts
+      - name: Unit and API tests
+        run: uv run pytest -q -m "not model"
+      - name: Dependency audit
+        run: uv export --locked --no-hashes --format requirements-txt > /tmp/req.txt && uv run pip-audit -r /tmp/req.txt --strict
+        continue-on-error: true  # becomes blocking at the end of Phase 1
 
-      - name: Install test dependencies
-        run: pip install pytest numpy matplotlib
-
-      - name: Run unit tests
-        run: pytest tests/test_unit.py -v --tb=short
-
-      - name: Run adversarial held-out tests (heuristic, in-process)
-        run: python tests/test_adversarial_ci.py
+  gitleaks:
+    name: Secret scan (gitleaks, full history)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

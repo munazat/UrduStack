@@ -19,7 +19,6 @@ from pathlib import Path
 
 import pandas as pd
 
-
 _ROMAN_CANDIDATES = ["roman", "roman_urdu", "roman-urdu text", "roman text"]
 _URDU_CANDIDATES = ["urdu", "urdu_script", "urdu text"]
 
@@ -86,8 +85,8 @@ def build_map(path: str, min_count: int, chunk_size: int = 500_000):
         skipped_rows += (~aligned_mask).sum()
         total_rows += len(chunk)
 
-        for r_list, u_list in zip(roman_aligned, urdu_aligned):
-            for r, u in zip(r_list, u_list):
+        for r_list, u_list in zip(roman_aligned, urdu_aligned, strict=False):
+            for r, u in zip(r_list, u_list, strict=False):
                 r = r.strip(".,!?؛،")
                 u = u.strip()
                 if r and u:

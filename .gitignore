@@ -25,3 +25,29 @@ data/processed/*
 !data/processed/roman_urdu_freq.json
 !data/processed/rag_phrase_pairs.json
 data/reports/*.pdf
+
+# --- Private and user data: never commit (audit X5, X6) ---
+data/raw/
+data/feedback*.csv
+data/feedback_retrain.csv
+data/reports/
+data/private/
+data/locked/
+*.sqlite
+*.db
+.env.*
+!.env.example
+
+# --- Agent workspace (also in .git/info/exclude) ---
+internal/
+.agent/
+
+# --- Tool output ---
+.ruff_cache/
+.coverage
+htmlcov/
+results/runs/
+
+# exported model files (Phase 4.8)
+models/onnx/
+*.onnx

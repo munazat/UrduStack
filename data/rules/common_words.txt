@@ -1,0 +1,6 @@
+# Everyday words that must never be matched fuzzily to an insult (audit C7).
+# The dictionary keys in app/utils/roman_urdu_map.py are added automatically.
+karna karni karne kaisa kaisi kaise mahina mahine mahinay kamana kamaana kamai kamaai kamaye kamate thori thora thoda thodi
+ganga kamra kamre kamar kameez kami kamil kaam kam kamal kamaal harmain haram harmony chupke chupa chupna kamzor
+kutub kitab kitabein kitna kitni kitne gadhi gaddi haris harris camera cinema kaminey kumar kamran kamila
+transfer deposit salary transfer guaranteed chutti chutiyan chuttiyan bhoosa bhusa lunch lund lunda london

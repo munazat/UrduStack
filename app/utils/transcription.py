@@ -1,79 +1,49 @@
-from typing import Tuple
+"""Whisper speech-to-text (beta; Studio work starts in Phase 11).
+
+The API checks size and real file type before calling this (audit X3). No made-up confidence
+is returned (audit H13): Whisper's no_speech_prob is per segment, and it is not calibrated.
+"""
+
+from __future__ import annotations
+
+import os
+import tempfile
+
+_SUFFIX = {"wav": ".wav", "ogg": ".ogg", "mp3": ".mp3", "m4a": ".m4a", "flac": ".flac"}
 
 
 class TranscriptionModel:
-    """Lazy-loads OpenAI Whisper for Urdu speech-to-text.
-
-    The model is loaded on first use to keep API startup fast when
-    transcription is not needed. Falls back to a stub if Whisper is not
-    installed.
-    """
-
     def __init__(self, model_name: str = "base"):
         self.model_name = model_name
         self.model = None
-        self.device = None
+        self.error: str | None = None
 
-    def _load(self):
+    def _load(self) -> None:
         if self.model is not None:
             return
-        try:
-            import torch
-            import whisper
+        import torch
+        import whisper
 
-            self.device = "cuda" if torch.cuda.is_available() else "cpu"
-            self.model = whisper.load_model(self.model_name, device=self.device)
-        except ImportError:
-            print("openai-whisper not installed. Install with: pip install openai-whisper")
-        except Exception as exc:
-            print(f"Could not load Whisper model: {exc}")
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        self.model = whisper.load_model(self.model_name, device=device)
 
-    @property
-    def is_loaded(self) -> bool:
-        if self.model is None:
-            self._load()
-        return self.model is not None
-
-    def transcribe(self, audio_path: str) -> Tuple[str, float]:
-        """Transcribe audio file. Returns (text, speech_confidence)."""
-        if not self.is_loaded:
-            return "", 0.0
-
-        result = self.model.transcribe(audio_path, language="ur")
-        text = result.get("text", "").strip()
-        no_speech = result.get("no_speech_prob", 1.0)
-        confidence = round(1.0 - no_speech, 2)
-        return text, confidence
+    def transcribe_path(self, path: str) -> str:
+        self._load()
+        result = self.model.transcribe(path, language="ur")
+        return str(result.get("text", "")).strip()
 
 
-_whisper_model = None
+_model: TranscriptionModel | None = None
 
 
-def transcribe_audio(file) -> str:
-    """Transcribe from an uploaded file-like object (FastAPI compat)."""
-    global _whisper_model
-    if _whisper_model is None:
-        _whisper_model = TranscriptionModel()
-
-    import tempfile
-    import os
-
-    suffix = getattr(file, "filename", "audio.wav")
-    ext = os.path.splitext(suffix)[1] or ".wav"
-    with tempfile.NamedTemporaryFile(delete=False, suffix=ext) as tmp:
-        tmp.write(file.read())
-        tmp_path = tmp.name
-
+def transcribe_bytes(data: bytes, kind: str) -> str:
+    global _model
+    if _model is None:
+        _model = TranscriptionModel()
+    fd, path = tempfile.mkstemp(suffix=_SUFFIX.get(kind, ".bin"))
     try:
-        text, _ = _whisper_model.transcribe(tmp_path)
-        return text
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+        return _model.transcribe_path(path)
     finally:
-        os.unlink(tmp_path)
-
-
-def transcribe_audio_path(audio_path: str) -> Tuple[str, float]:
-    """Transcribe from a file path (Gradio compat). Returns (text, confidence)."""
-    global _whisper_model
-    if _whisper_model is None:
-        _whisper_model = TranscriptionModel()
-    return _whisper_model.transcribe(audio_path)
+        os.unlink(path)
