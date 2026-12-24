@@ -9,6 +9,8 @@ app_file: playground.py
 license: mit
 ---
 
+<img src="docs/card.svg" width="100%" alt="UrduStack: catches scams and abuse in Roman Urdu, Urdu and English, even when disguised. 89.7% on 107 messages.">
+
 # UrduStack
 
 **Scam and abuse detection for code-switched Pakistani text: Roman Urdu, Urdu script and English, often in the same message.**
@@ -19,7 +21,7 @@ adapter on the open `xlm-roberta-base` model, with no third-party API calls.
 
 Built for the Bano Qabil × Alibaba Cloud AI Hackathon 2026 (Urdu & Regional Tech track).
 
-📄 [Technical report](docs/report/UrduStack_Technical_Report.pdf) (see [Report corrections](#report-corrections))
+[Technical report](docs/report/UrduStack_Technical_Report.pdf) (see [Report corrections](#report-corrections))
 
 ---
 
